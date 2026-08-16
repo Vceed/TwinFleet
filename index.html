@@ -1,1 +1,354 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TwinFleet | Fleet Management</title>
+
+    <meta name="description"
+          content="TwinFleet - Smart fleet and transportation management system.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #17202a;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            height: 65px;
+            background: #111827;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 65px;
+            left: -250px;
+            width: 250px;
+            height: calc(100vh - 65px);
+            background: #1f2937;
+            padding: 20px 0;
+            transition: 0.3s;
+            z-index: 999;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 15px 25px;
+            font-size: 16px;
+        }
+
+        .sidebar a:hover {
+            background: #374151;
+            color: white;
+        }
+
+        /* MAIN */
+        .main {
+            padding: 90px 20px 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #6b7280;
+        }
+
+        /* STAT CARDS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        /* QUICK ACTIONS */
+        .section-title {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .action {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+
+        .action:hover {
+            transform: translateY(-3px);
+        }
+
+        .action-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .action h3 {
+            margin-bottom: 5px;
+        }
+
+        .action p {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* ACTIVITY */
+        .activity {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-item strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .activity-item span {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 800px) {
+            .stats,
+            .actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats,
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <div class="logo">Twin<span>Fleet</span></div>
+
+        <button class="menu-btn" onclick="toggleMenu()">
+            ☰
+        </button>
+    </header>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="#">📊 Dashboard</a>
+        <a href="#">🚚 Vehicles</a>
+        <a href="#">👨‍✈️ Drivers</a>
+        <a href="#">🛣️ Routes</a>
+        <a href="#">🗺️ Route Simulation</a>
+        <a href="#">📈 Reports</a>
+        <a href="#">⚙️ Settings</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <section class="welcome">
+            <h1>Fleet Dashboard</h1>
+            <p>Welcome to TwinFleet Management System.</p>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Vehicles</h3>
+                <div class="number">24</div>
+            </div>
+
+            <div class="card">
+                <h3>Active Vehicles</h3>
+                <div class="number">18</div>
+            </div>
+
+            <div class="card">
+                <h3>Drivers</h3>
+                <div class="number">21</div>
+            </div>
+
+            <div class="card">
+                <h3>Active Routes</h3>
+                <div class="number">7</div>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <h2 class="section-title">Quick Actions</h2>
+
+        <section class="actions">
+
+            <button class="action" onclick="showMessage('Vehicle management selected')">
+                <div class="action-icon">🚚</div>
+                <h3>Vehicles</h3>
+                <p>Manage your fleet vehicles.</p>
+            </button>
+
+            <button class="action" onclick="showMessage('Driver management selected')">
+                <div class="action-icon">👨‍✈️</div>
+                <h3>Drivers</h3>
+                <p>Manage drivers and assignments.</p>
+            </button>
+
+            <button class="action" onclick="showMessage('Route management selected')">
+                <div class="action-icon">🛣️</div>
+                <h3>Routes</h3>
+                <p>Plan and manage transportation routes.</p>
+            </button>
+
+            <button class="action" onclick="showMessage('Route simulation selected')">
+                <div class="action-icon">🗺️</div>
+                <h3>Simulation</h3>
+                <p>Simulate vehicle routes and trips.</p>
+            </button>
+
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <h2 class="section-title">Recent Activity</h2>
+
+        <section class="activity">
+
+            <div class="activity-item">
+                <strong>Vehicle TFL-001 added</strong>
+                <span>Vehicle management • Today</span>
+            </div>
+
+            <div class="activity-item">
+                <strong>Driver assigned to TFL-005</strong>
+                <span>Driver management • Today</span>
+            </div>
+
+            <div class="activity-item">
+                <strong>Route Johannesburg → Pretoria created</strong>
+                <span>Route management • Yesterday</span>
+            </div>
+
+            <div class="activity-item">
+                <strong>Fleet report generated</strong>
+                <span>Reports • Yesterday</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        function toggleMenu() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("active");
+        }
+
+        function showMessage(message) {
+            alert(message);
+        }
+
+    </script>
+
+</body>
+</html>
