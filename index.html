@@ -283,6 +283,11 @@ body {
     color: #166534;
 }
 
+.transit-status {
+    background: #fef3c7;
+    color: #92400e;
+}
+
 .vehicle-details,
 .driver-details,
 .route-details {
@@ -315,6 +320,140 @@ body {
     text-align: center;
     border-radius: 12px;
     color: #6b7280;
+}
+
+/* SIMULATION */
+
+.simulation-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.simulation-select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.trip-route {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.location {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.route-line {
+    margin: 20px auto;
+    height: 5px;
+    background: #d1d5db;
+    border-radius: 5px;
+    position: relative;
+    max-width: 600px;
+}
+
+.route-dot {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background: #111827;
+    border-radius: 50%;
+}
+
+.start-dot {
+    left: 0;
+}
+
+.end-dot {
+    right: 0;
+}
+
+.vehicle-marker {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+    transition: left 0.5s linear;
+    left: 0%;
+}
+
+.progress-container {
+    margin: 25px 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 18px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    transition: width 0.5s linear;
+}
+
+.progress-text {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.simulation-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.info-box {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info-box strong {
+    display: block;
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.simulation-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.start-btn {
+    background: #16a34a;
+}
+
+.pause-btn {
+    background: #f59e0b;
+}
+
+.complete-btn {
+    background: #2563eb;
+}
+
+.reset-btn {
+    background: #6b7280;
 }
 
 /* MODALS */
@@ -415,7 +554,8 @@ body {
 
     .vehicle-details,
     .driver-details,
-    .route-details {
+    .route-details,
+    .simulation-info {
         grid-template-columns: 1fr 1fr;
     }
 
@@ -430,15 +570,9 @@ body {
 
     .vehicle-details,
     .driver-details,
-    .route-details {
+    .route-details,
+    .simulation-info {
         grid-template-columns: 1fr;
-    }
-
-    .vehicle-header,
-    .driver-header,
-    .route-header {
-        align-items: flex-start;
-        flex-direction: column;
     }
 
 }
@@ -518,9 +652,7 @@ body {
 
         <div class="card">
 
-            <h3>
-                Total Vehicles
-            </h3>
+            <h3>Total Vehicles</h3>
 
             <div
                 class="number"
@@ -533,9 +665,7 @@ body {
 
         <div class="card">
 
-            <h3>
-                Active Vehicles
-            </h3>
+            <h3>Active Vehicles</h3>
 
             <div
                 class="number"
@@ -548,9 +678,7 @@ body {
 
         <div class="card">
 
-            <h3>
-                Drivers
-            </h3>
+            <h3>Drivers</h3>
 
             <div
                 class="number"
@@ -563,9 +691,7 @@ body {
 
         <div class="card">
 
-            <h3>
-                Routes
-            </h3>
+            <h3>Routes</h3>
 
             <div
                 class="number"
@@ -589,17 +715,11 @@ body {
             class="action"
             onclick="openVehicleModal()">
 
-            <div class="action-icon">
-                🚚
-            </div>
+            <div class="action-icon">🚚</div>
 
-            <h3>
-                Add Vehicle
-            </h3>
+            <h3>Add Vehicle</h3>
 
-            <p>
-                Register a new fleet vehicle.
-            </p>
+            <p>Register a new fleet vehicle.</p>
 
         </button>
 
@@ -608,17 +728,11 @@ body {
             class="action"
             onclick="openDriverModal()">
 
-            <div class="action-icon">
-                👨‍✈️
-            </div>
+            <div class="action-icon">👨‍✈️</div>
 
-            <h3>
-                Add Driver
-            </h3>
+            <h3>Add Driver</h3>
 
-            <p>
-                Register a new driver.
-            </p>
+            <p>Register a new driver.</p>
 
         </button>
 
@@ -627,17 +741,11 @@ body {
             class="action"
             onclick="openRouteModal()">
 
-            <div class="action-icon">
-                🛣️
-            </div>
+            <div class="action-icon">🛣️</div>
 
-            <h3>
-                Add Route
-            </h3>
+            <h3>Add Route</h3>
 
-            <p>
-                Create a transportation route.
-            </p>
+            <p>Create a transportation route.</p>
 
         </button>
 
@@ -646,17 +754,11 @@ body {
             class="action"
             onclick="showPage('simulation')">
 
-            <div class="action-icon">
-                🗺️
-            </div>
+            <div class="action-icon">🗺️</div>
 
-            <h3>
-                Route Simulation
-            </h3>
+            <h3>Route Simulation</h3>
 
-            <p>
-                Simulate fleet journeys.
-            </p>
+            <p>Simulate fleet journeys.</p>
 
         </button>
 
@@ -712,11 +814,11 @@ body {
         <div class="activity-item">
 
             <strong>
-                Route management module active
+                Route simulation module active
             </strong>
 
             <span>
-                Routes • Ready
+                Simulation • Ready
             </span>
 
         </div>
@@ -732,9 +834,7 @@ body {
 
     <section class="welcome">
 
-        <h1>
-            Vehicle Management
-        </h1>
+        <h1>Vehicle Management</h1>
 
         <p>
             Add, search, edit and manage your fleet.
@@ -779,9 +879,7 @@ body {
 
     <section class="welcome">
 
-        <h1>
-            Driver Management
-        </h1>
+        <h1>Driver Management</h1>
 
         <p>
             Register drivers and assign them to fleet vehicles.
@@ -826,9 +924,7 @@ body {
 
     <section class="welcome">
 
-        <h1>
-            Route Management
-        </h1>
+        <h1>Route Management</h1>
 
         <p>
             Create and manage transportation routes.
@@ -878,28 +974,48 @@ body {
         </h1>
 
         <p>
-            Simulate fleet journeys and transportation routes.
+            Simulate a vehicle travelling between two locations.
         </p>
 
     </section>
 
 
-    <div class="empty">
+    <div class="simulation-card">
 
-        🗺️
+        <h2>
+            Select Route
+        </h2>
 
-        <br><br>
+        <br>
 
-        Route Simulation
 
-        <br><br>
+        <select
+            id="simulationRoute"
+            class="simulation-select"
+            onchange="loadSimulation()">
 
-        This module will use your routes,
-        vehicles and drivers.
+            <option value="">
+                Select a route
+            </option>
 
-        <br><br>
+        </select>
 
-        Coming next.
+
+        <div
+            id="simulationArea">
+
+            <div class="empty">
+
+                🗺️
+
+                <br><br>
+
+                Select a route above
+                to begin simulation.
+
+            </div>
+
+        </div>
 
     </div>
 
@@ -912,9 +1028,7 @@ body {
 
     <section class="welcome">
 
-        <h1>
-            Reports
-        </h1>
+        <h1>Reports</h1>
 
         <p>
             Fleet performance and management reports.
@@ -946,9 +1060,7 @@ body {
 
     <section class="welcome">
 
-        <h1>
-            Settings
-        </h1>
+        <h1>Settings</h1>
 
         <p>
             TwinFleet system settings.
@@ -994,9 +1106,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Fleet ID
-                </label>
+                <label>Fleet ID</label>
 
                 <input
                     type="text"
@@ -1009,9 +1119,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Registration Number
-                </label>
+                <label>Registration Number</label>
 
                 <input
                     type="text"
@@ -1024,9 +1132,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Vehicle Type
-                </label>
+                <label>Vehicle Type</label>
 
                 <select
                     id="vehicleType"
@@ -1036,25 +1142,11 @@ body {
                         Select vehicle type
                     </option>
 
-                    <option>
-                        Truck
-                    </option>
-
-                    <option>
-                        Van
-                    </option>
-
-                    <option>
-                        Bus
-                    </option>
-
-                    <option>
-                        Car
-                    </option>
-
-                    <option>
-                        Trailer
-                    </option>
+                    <option>Truck</option>
+                    <option>Van</option>
+                    <option>Bus</option>
+                    <option>Car</option>
+                    <option>Trailer</option>
 
                 </select>
 
@@ -1063,9 +1155,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Make & Model
-                </label>
+                <label>Make & Model</label>
 
                 <input
                     type="text"
@@ -1078,9 +1168,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Year
-                </label>
+                <label>Year</label>
 
                 <input
                     type="number"
@@ -1093,25 +1181,15 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Status
-                </label>
+                <label>Status</label>
 
                 <select
                     id="vehicleStatus"
                     required>
 
-                    <option value="Active">
-                        Active
-                    </option>
-
-                    <option value="Inactive">
-                        Inactive
-                    </option>
-
-                    <option value="Maintenance">
-                        Maintenance
-                    </option>
+                    <option>Active</option>
+                    <option>Inactive</option>
+                    <option>Maintenance</option>
 
                 </select>
 
@@ -1165,9 +1243,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Full Name
-                </label>
+                <label>Full Name</label>
 
                 <input
                     type="text"
@@ -1180,9 +1256,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Licence Number
-                </label>
+                <label>Licence Number</label>
 
                 <input
                     type="text"
@@ -1195,9 +1269,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Phone Number
-                </label>
+                <label>Phone Number</label>
 
                 <input
                     type="tel"
@@ -1210,9 +1282,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Assigned Vehicle
-                </label>
+                <label>Assigned Vehicle</label>
 
                 <select
                     id="assignedVehicle">
@@ -1228,25 +1298,15 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Driver Status
-                </label>
+                <label>Driver Status</label>
 
                 <select
                     id="driverStatus"
                     required>
 
-                    <option value="Active">
-                        Active
-                    </option>
-
-                    <option value="Inactive">
-                        Inactive
-                    </option>
-
-                    <option value="On Leave">
-                        On Leave
-                    </option>
+                    <option>Active</option>
+                    <option>Inactive</option>
+                    <option>On Leave</option>
 
                 </select>
 
@@ -1300,9 +1360,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Route ID
-                </label>
+                <label>Route ID</label>
 
                 <input
                     type="text"
@@ -1315,9 +1373,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Origin
-                </label>
+                <label>Origin</label>
 
                 <input
                     type="text"
@@ -1330,9 +1386,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Destination
-                </label>
+                <label>Destination</label>
 
                 <input
                     type="text"
@@ -1345,9 +1399,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Distance (km)
-                </label>
+                <label>Distance (km)</label>
 
                 <input
                     type="number"
@@ -1362,9 +1414,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Estimated Travel Time
-                </label>
+                <label>Estimated Travel Time</label>
 
                 <input
                     type="text"
@@ -1377,9 +1427,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Assigned Vehicle
-                </label>
+                <label>Assigned Vehicle</label>
 
                 <select id="routeVehicle">
 
@@ -1394,9 +1442,7 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Assigned Driver
-                </label>
+                <label>Assigned Driver</label>
 
                 <select id="routeDriver">
 
@@ -1411,29 +1457,16 @@ body {
 
             <div class="form-group">
 
-                <label>
-                    Route Status
-                </label>
+                <label>Route Status</label>
 
                 <select
                     id="routeStatus"
                     required>
 
-                    <option value="Planned">
-                        Planned
-                    </option>
-
-                    <option value="Active">
-                        Active
-                    </option>
-
-                    <option value="Completed">
-                        Completed
-                    </option>
-
-                    <option value="Cancelled">
-                        Cancelled
-                    </option>
+                    <option>Planned</option>
+                    <option>Active</option>
+                    <option>Completed</option>
+                    <option>Cancelled</option>
 
                 </select>
 
@@ -1472,7 +1505,7 @@ body {
 <script>
 
 /* =========================
-   DATA STORAGE
+   DATA
 ========================= */
 
 let vehicles =
@@ -1504,6 +1537,17 @@ let editingVehicleId = null;
 let editingDriverId = null;
 
 let editingRouteId = null;
+
+
+/* SIMULATION */
+
+let simulationTimer = null;
+
+let simulationProgress = 0;
+
+let simulationStatus = "Ready";
+
+let selectedSimulationRoute = null;
 
 
 /* =========================
@@ -1597,6 +1641,13 @@ function showPage(pageId, element) {
     if (pageId === "routes") {
 
         renderRoutes();
+
+    }
+
+
+    if (pageId === "simulation") {
+
+        populateSimulationRoutes();
 
     }
 
@@ -1896,11 +1947,6 @@ function renderVehicles() {
 
                 No vehicles found.
 
-                <br><br>
-
-                Add your first vehicle
-                to TwinFleet.
-
             </div>
 
         `;
@@ -1965,41 +2011,29 @@ function renderVehicles() {
                         <div class="vehicle-details">
 
                             <div>
-
                                 <strong>
                                     Registration
                                 </strong>
-
                                 <br>
-
                                 ${vehicle.registration}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Type
                                 </strong>
-
                                 <br>
-
                                 ${vehicle.type}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Year
                                 </strong>
-
                                 <br>
-
                                 ${vehicle.year}
-
                             </div>
 
                         </div>
@@ -2417,11 +2451,6 @@ function renderDrivers() {
 
                 No drivers found.
 
-                <br><br>
-
-                Add your first driver
-                to TwinFleet.
-
             </div>
 
         `;
@@ -2480,7 +2509,6 @@ function renderDrivers() {
                                 ${driver.name}
                             </h3>
 
-
                             <span
                                 class="status ${statusClass}">
 
@@ -2494,41 +2522,29 @@ function renderDrivers() {
                         <div class="driver-details">
 
                             <div>
-
                                 <strong>
                                     Licence
                                 </strong>
-
                                 <br>
-
                                 ${driver.licence}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Phone
                                 </strong>
-
                                 <br>
-
                                 ${driver.phone}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Assigned Vehicle
                                 </strong>
-
                                 <br>
-
                                 ${vehicleName}
-
                             </div>
 
                         </div>
@@ -3028,6 +3044,8 @@ document
 
             updateDashboard();
 
+            populateSimulationRoutes();
+
         }
     );
 
@@ -3084,11 +3102,6 @@ function renderRoutes() {
                 <br><br>
 
                 No routes found.
-
-                <br><br>
-
-                Add your first route
-                to TwinFleet.
 
             </div>
 
@@ -3203,6 +3216,7 @@ function renderRoutes() {
                                 ${route.routeCode}
 
                                 —
+
                                 ${route.origin}
 
                                 →
@@ -3225,81 +3239,56 @@ function renderRoutes() {
                         <div class="route-details">
 
                             <div>
-
                                 <strong>
                                     Distance
                                 </strong>
-
                                 <br>
-
-                                ${route.distance}
-                                km
-
+                                ${route.distance} km
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Travel Time
                                 </strong>
-
                                 <br>
-
                                 ${route.time}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Vehicle
                                 </strong>
-
                                 <br>
-
                                 ${vehicleName}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Driver
                                 </strong>
-
                                 <br>
-
                                 ${driverName}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Origin
                                 </strong>
-
                                 <br>
-
                                 ${route.origin}
-
                             </div>
 
 
                             <div>
-
                                 <strong>
                                     Destination
                                 </strong>
-
                                 <br>
-
                                 ${route.destination}
-
                             </div>
 
                         </div>
@@ -3364,6 +3353,684 @@ function deleteRoute(id) {
 
     updateDashboard();
 
+    populateSimulationRoutes();
+
+}
+
+
+/* =========================
+   SIMULATION
+========================= */
+
+function populateSimulationRoutes() {
+
+    const select =
+        document.getElementById(
+            "simulationRoute"
+        );
+
+
+    if (!select) return;
+
+
+    select.innerHTML = `
+
+        <option value="">
+            Select a route
+        </option>
+
+    `;
+
+
+    routes.forEach(
+        route => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                route.id;
+
+
+            option.textContent =
+                `${route.routeCode} — ${route.origin} → ${route.destination}`;
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+function loadSimulation() {
+
+    stopSimulation();
+
+
+    const id =
+        document
+            .getElementById(
+                "simulationRoute"
+            )
+            .value;
+
+
+    const area =
+        document.getElementById(
+            "simulationArea"
+        );
+
+
+    if (!id) {
+
+        area.innerHTML = `
+
+            <div class="empty">
+
+                🗺️
+
+                <br><br>
+
+                Select a route above
+                to begin simulation.
+
+            </div>
+
+        `;
+
+        selectedSimulationRoute =
+            null;
+
+        return;
+
+    }
+
+
+    selectedSimulationRoute =
+        routes.find(
+            route =>
+                route.id ==
+                id
+        );
+
+
+    if (
+        !selectedSimulationRoute
+    ) return;
+
+
+    simulationProgress = 0;
+
+    simulationStatus = "Ready";
+
+
+    renderSimulation();
+
+}
+
+
+function renderSimulation() {
+
+    const route =
+        selectedSimulationRoute;
+
+
+    if (!route) return;
+
+
+    let vehicleName =
+        "Not assigned";
+
+
+    let driverName =
+        "Not assigned";
+
+
+    if (
+        route.vehicleId
+    ) {
+
+        const vehicle =
+            vehicles.find(
+                v =>
+                    v.id ==
+                    route.vehicleId
+            );
+
+
+        if (vehicle) {
+
+            vehicleName =
+                `${vehicle.fleetId} — ${vehicle.model}`;
+
+        }
+
+    }
+
+
+    if (
+        route.driverId
+    ) {
+
+        const driver =
+            drivers.find(
+                d =>
+                    d.id ==
+                    route.driverId
+            );
+
+
+        if (driver) {
+
+            driverName =
+                driver.name;
+
+        }
+
+    }
+
+
+    let statusClass =
+        "planned-status";
+
+
+    if (
+        simulationStatus ===
+        "In Transit"
+    ) {
+
+        statusClass =
+            "transit-status";
+
+    }
+
+
+    if (
+        simulationStatus ===
+        "Completed"
+    ) {
+
+        statusClass =
+            "completed-status";
+
+    }
+
+
+    document
+        .getElementById(
+            "simulationArea"
+        )
+        .innerHTML = `
+
+        <div class="trip-route">
+
+            <div class="location">
+
+                📍 ${route.origin}
+
+            </div>
+
+
+            <div class="route-line">
+
+                <div class="route-dot start-dot">
+                </div>
+
+                <div class="route-dot end-dot">
+                </div>
+
+                <div
+                    class="vehicle-marker"
+                    id="vehicleMarker"
+                    style="left:${simulationProgress}%">
+
+                    🚚
+
+                </div>
+
+            </div>
+
+
+            <div class="location">
+
+                🏁 ${route.destination}
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                    style="width:${simulationProgress}%">
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="progress-text"
+                id="progressText">
+
+                ${Math.round(simulationProgress)}%
+
+            </div>
+
+        </div>
+
+
+        <div class="simulation-info">
+
+            <div class="info-box">
+
+                Route
+
+                <strong>
+                    ${route.routeCode}
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                Vehicle
+
+                <strong>
+                    ${vehicleName}
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                Driver
+
+                <strong>
+                    ${driverName}
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                Status
+
+                <strong>
+
+                    <span
+                        class="status ${statusClass}">
+
+                        ${simulationStatus}
+
+                    </span>
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="simulation-info">
+
+            <div class="info-box">
+
+                Distance
+
+                <strong>
+                    ${route.distance} km
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                Remaining
+
+                <strong
+                    id="remainingDistance">
+
+                    ${route.distance} km
+
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                Estimated Time
+
+                <strong>
+                    ${route.time}
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                Progress
+
+                <strong
+                    id="simulationStatusText">
+
+                    ${simulationStatus}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="simulation-buttons">
+
+            <button
+                class="btn start-btn"
+                onclick="startSimulation()">
+
+                ▶ Start Trip
+
+            </button>
+
+
+            <button
+                class="btn pause-btn"
+                onclick="pauseSimulation()">
+
+                ⏸ Pause
+
+            </button>
+
+
+            <button
+                class="btn complete-btn"
+                onclick="completeSimulation()">
+
+                ✓ Complete
+
+            </button>
+
+
+            <button
+                class="btn reset-btn"
+                onclick="resetSimulation()">
+
+                ↻ Reset
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* START */
+
+function startSimulation() {
+
+    if (
+        !selectedSimulationRoute
+    ) {
+
+        alert(
+            "Please select a route first."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        simulationProgress >=
+        100
+    ) {
+
+        return;
+
+    }
+
+
+    simulationStatus =
+        "In Transit";
+
+
+    renderSimulation();
+
+
+    stopSimulation();
+
+
+    simulationTimer =
+        setInterval(
+            function() {
+
+                simulationProgress +=
+                    2;
+
+
+                if (
+                    simulationProgress >=
+                    100
+                ) {
+
+                    simulationProgress =
+                        100;
+
+                    completeSimulation();
+
+                    return;
+
+                }
+
+
+                updateSimulationDisplay();
+
+            },
+            1000
+        );
+
+}
+
+
+/* PAUSE */
+
+function pauseSimulation() {
+
+    if (
+        !selectedSimulationRoute
+    ) return;
+
+
+    stopSimulation();
+
+
+    simulationStatus =
+        "Paused";
+
+
+    updateSimulationDisplay();
+
+}
+
+
+/* COMPLETE */
+
+function completeSimulation() {
+
+    stopSimulation();
+
+
+    simulationProgress =
+        100;
+
+
+    simulationStatus =
+        "Completed";
+
+
+    updateSimulationDisplay();
+
+}
+
+
+/* RESET */
+
+function resetSimulation() {
+
+    stopSimulation();
+
+
+    simulationProgress =
+        0;
+
+
+    simulationStatus =
+        "Ready";
+
+
+    renderSimulation();
+
+}
+
+
+/* STOP TIMER */
+
+function stopSimulation() {
+
+    if (
+        simulationTimer
+    ) {
+
+        clearInterval(
+            simulationTimer
+        );
+
+        simulationTimer =
+            null;
+
+    }
+
+}
+
+
+/* UPDATE */
+
+function updateSimulationDisplay() {
+
+    const fill =
+        document.getElementById(
+            "progressFill"
+        );
+
+
+    const text =
+        document.getElementById(
+            "progressText"
+        );
+
+
+    const marker =
+        document.getElementById(
+            "vehicleMarker"
+        );
+
+
+    const remaining =
+        document.getElementById(
+            "remainingDistance"
+        );
+
+
+    const statusText =
+        document.getElementById(
+            "simulationStatusText"
+        );
+
+
+    if (fill) {
+
+        fill.style.width =
+            simulationProgress +
+            "%";
+
+    }
+
+
+    if (text) {
+
+        text.textContent =
+            Math.round(
+                simulationProgress
+            ) +
+            "%";
+
+    }
+
+
+    if (marker) {
+
+        marker.style.left =
+            simulationProgress +
+            "%";
+
+    }
+
+
+    if (remaining) {
+
+        const distance =
+            Number(
+                selectedSimulationRoute
+                    .distance
+            ) || 0;
+
+
+        const remainingDistance =
+            distance *
+            (
+                1 -
+                simulationProgress /
+                100
+            );
+
+
+        remaining.textContent =
+            remainingDistance
+                .toFixed(1) +
+            " km";
+
+    }
+
+
+    if (statusText) {
+
+        statusText.textContent =
+            simulationStatus;
+
+    }
+
 }
 
 
@@ -3416,7 +4083,7 @@ function updateDashboard() {
 
 
 /* =========================
-   START
+   INITIALISE
 ========================= */
 
 updateDashboard();
@@ -3428,6 +4095,8 @@ renderDrivers();
 renderRoutes();
 
 updateAssignmentDropdowns();
+
+populateSimulationRoutes();
 
 </script>
 
