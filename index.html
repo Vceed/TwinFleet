@@ -157,6 +157,7 @@
             cursor: pointer;
             text-align: left;
             box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.2s;
         }
 
         .action:hover {
@@ -207,19 +208,22 @@
             opacity: 0.9;
         }
 
-        .vehicle-list {
+        .vehicle-list,
+        .driver-list {
             display: grid;
             gap: 15px;
         }
 
-        .vehicle {
+        .vehicle,
+        .driver {
             background: white;
             border-radius: 12px;
             padding: 20px;
             box-shadow: 0 3px 12px rgba(0,0,0,0.08);
         }
 
-        .vehicle-header {
+        .vehicle-header,
+        .driver-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -227,7 +231,8 @@
             gap: 10px;
         }
 
-        .vehicle-header h3 {
+        .vehicle-header h3,
+        .driver-header h3 {
             font-size: 19px;
         }
 
@@ -248,7 +253,13 @@
             color: #991b1b;
         }
 
-        .vehicle-details {
+        .maintenance-status {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .vehicle-details,
+        .driver-details {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
@@ -256,7 +267,8 @@
             font-size: 14px;
         }
 
-        .vehicle-actions {
+        .vehicle-actions,
+        .driver-actions {
             margin-top: 15px;
             display: flex;
             gap: 8px;
@@ -367,7 +379,8 @@
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .vehicle-details {
+            .vehicle-details,
+            .driver-details {
                 grid-template-columns: 1fr 1fr;
             }
         }
@@ -378,11 +391,13 @@
                 grid-template-columns: 1fr;
             }
 
-            .vehicle-details {
+            .vehicle-details,
+            .driver-details {
                 grid-template-columns: 1fr;
             }
 
-            .vehicle-header {
+            .vehicle-header,
+            .driver-header {
                 align-items: flex-start;
                 flex-direction: column;
             }
@@ -399,23 +414,51 @@
 </header>
 
 <nav class="sidebar" id="sidebar">
-    <a class="active" onclick="showPage('dashboard', this)">📊 Dashboard</a>
-    <a onclick="showPage('vehicles', this)">🚚 Vehicles</a>
-    <a onclick="showPage('drivers', this)">👨‍✈️ Drivers</a>
-    <a onclick="showPage('routes', this)">🛣️ Routes</a>
-    <a onclick="showPage('simulation', this)">🗺️ Route Simulation</a>
-    <a onclick="showPage('reports', this)">📈 Reports</a>
-    <a onclick="showPage('settings', this)">⚙️ Settings</a>
+
+    <a class="active" onclick="showPage('dashboard', this)">
+        📊 Dashboard
+    </a>
+
+    <a onclick="showPage('vehicles', this)">
+        🚚 Vehicles
+    </a>
+
+    <a onclick="showPage('drivers', this)">
+        👨‍✈️ Drivers
+    </a>
+
+    <a onclick="showPage('routes', this)">
+        🛣️ Routes
+    </a>
+
+    <a onclick="showPage('simulation', this)">
+        🗺️ Route Simulation
+    </a>
+
+    <a onclick="showPage('reports', this)">
+        📈 Reports
+    </a>
+
+    <a onclick="showPage('settings', this)">
+        ⚙️ Settings
+    </a>
+
 </nav>
 
 <main class="main">
 
     <!-- DASHBOARD -->
+
     <section id="dashboard" class="page active">
 
         <section class="welcome">
+
             <h1>Fleet Dashboard</h1>
-            <p>Welcome to TwinFleet Management System.</p>
+
+            <p>
+                Welcome to TwinFleet Management System.
+            </p>
+
         </section>
 
         <section class="stats">
@@ -432,72 +475,145 @@
 
             <div class="card">
                 <h3>Drivers</h3>
-                <div class="number">0</div>
+                <div class="number" id="totalDrivers">0</div>
             </div>
 
             <div class="card">
-                <h3>Active Routes</h3>
-                <div class="number">0</div>
+                <h3>Active Drivers</h3>
+                <div class="number" id="activeDrivers">0</div>
             </div>
 
         </section>
 
-        <h2 class="section-title">Quick Actions</h2>
+        <h2 class="section-title">
+            Quick Actions
+        </h2>
 
         <section class="actions">
 
             <button class="action" onclick="openVehicleModal()">
-                <div class="action-icon">🚚</div>
+
+                <div class="action-icon">
+                    🚚
+                </div>
+
                 <h3>Add Vehicle</h3>
-                <p>Register a new fleet vehicle.</p>
+
+                <p>
+                    Register a new fleet vehicle.
+                </p>
+
+            </button>
+
+            <button class="action" onclick="openDriverModal()">
+
+                <div class="action-icon">
+                    👨‍✈️
+                </div>
+
+                <h3>Add Driver</h3>
+
+                <p>
+                    Register a new driver.
+                </p>
+
             </button>
 
             <button class="action" onclick="showPage('vehicles')">
-                <div class="action-icon">📋</div>
+
+                <div class="action-icon">
+                    📋
+                </div>
+
                 <h3>View Fleet</h3>
-                <p>View and manage vehicles.</p>
+
+                <p>
+                    View and manage vehicles.
+                </p>
+
             </button>
 
             <button class="action" onclick="showPage('drivers')">
-                <div class="action-icon">👨‍✈️</div>
-                <h3>Drivers</h3>
-                <p>Manage your drivers.</p>
-            </button>
 
-            <button class="action" onclick="showPage('routes')">
-                <div class="action-icon">🛣️</div>
-                <h3>Routes</h3>
-                <p>Manage transportation routes.</p>
+                <div class="action-icon">
+                    👥
+                </div>
+
+                <h3>View Drivers</h3>
+
+                <p>
+                    View and manage drivers.
+                </p>
+
             </button>
 
         </section>
 
-        <h2 class="section-title">System Status</h2>
+        <h2 class="section-title">
+            System Status
+        </h2>
 
         <section class="activity">
+
             <div class="activity-item">
-                <strong>TwinFleet system online</strong>
-                <span>System • Active</span>
+
+                <strong>
+                    TwinFleet system online
+                </strong>
+
+                <span>
+                    System • Active
+                </span>
+
             </div>
 
             <div class="activity-item">
-                <strong>Vehicle management module ready</strong>
-                <span>Fleet • Ready</span>
+
+                <strong>
+                    Vehicle management module active
+                </strong>
+
+                <span>
+                    Fleet • Ready
+                </span>
+
             </div>
+
+            <div class="activity-item">
+
+                <strong>
+                    Driver management module active
+                </strong>
+
+                <span>
+                    Drivers • Ready
+                </span>
+
+            </div>
+
         </section>
 
     </section>
 
 
     <!-- VEHICLES -->
+
     <section id="vehicles" class="page">
 
         <section class="welcome">
-            <h1>Vehicle Management</h1>
-            <p>Add, search, edit and manage your fleet.</p>
+
+            <h1>
+                Vehicle Management
+            </h1>
+
+            <p>
+                Add, search, edit and manage your fleet.
+            </p>
+
         </section>
 
         <div class="toolbar">
+
             <input
                 type="text"
                 id="vehicleSearch"
@@ -506,91 +622,193 @@
                 oninput="renderVehicles()"
             >
 
-            <button class="btn" onclick="openVehicleModal()">
+            <button
+                class="btn"
+                onclick="openVehicleModal()"
+            >
                 + Add Vehicle
             </button>
+
         </div>
 
-        <div id="vehicleList" class="vehicle-list"></div>
+        <div
+            id="vehicleList"
+            class="vehicle-list">
+        </div>
 
     </section>
 
 
     <!-- DRIVERS -->
+
     <section id="drivers" class="page">
 
         <section class="welcome">
-            <h1>Driver Management</h1>
-            <p>Driver management will be added next.</p>
+
+            <h1>
+                Driver Management
+            </h1>
+
+            <p>
+                Register drivers and assign them to fleet vehicles.
+            </p>
+
         </section>
 
-        <div class="empty">
-            👨‍✈️ Driver Management Module<br><br>
-            Coming in the next TwinFleet update.
+        <div class="toolbar">
+
+            <input
+                type="text"
+                id="driverSearch"
+                class="search"
+                placeholder="Search driver, licence or phone..."
+                oninput="renderDrivers()"
+            >
+
+            <button
+                class="btn"
+                onclick="openDriverModal()"
+            >
+                + Add Driver
+            </button>
+
+        </div>
+
+        <div
+            id="driverList"
+            class="driver-list">
         </div>
 
     </section>
 
 
     <!-- ROUTES -->
+
     <section id="routes" class="page">
 
         <section class="welcome">
-            <h1>Route Management</h1>
-            <p>Transportation route management.</p>
+
+            <h1>
+                Route Management
+            </h1>
+
+            <p>
+                Transportation route management.
+            </p>
+
         </section>
 
         <div class="empty">
-            🛣️ Route Management<br><br>
+
+            🛣️
+
+            <br><br>
+
+            Route Management
+
+            <br><br>
+
             Coming next.
+
         </div>
 
     </section>
 
 
     <!-- SIMULATION -->
+
     <section id="simulation" class="page">
 
         <section class="welcome">
-            <h1>Route Simulation</h1>
-            <p>Simulate fleet journeys and transportation routes.</p>
+
+            <h1>
+                Route Simulation
+            </h1>
+
+            <p>
+                Simulate fleet journeys and transportation routes.
+            </p>
+
         </section>
 
         <div class="empty">
-            🗺️ Route Simulation<br><br>
-            Simulation tools will be added after the route module.
+
+            🗺️
+
+            <br><br>
+
+            Route Simulation
+
+            <br><br>
+
+            Coming after the route module.
+
         </div>
 
     </section>
 
 
     <!-- REPORTS -->
+
     <section id="reports" class="page">
 
         <section class="welcome">
-            <h1>Reports</h1>
-            <p>Fleet performance and management reports.</p>
+
+            <h1>
+                Reports
+            </h1>
+
+            <p>
+                Fleet performance and management reports.
+            </p>
+
         </section>
 
         <div class="empty">
-            📈 Reports Module<br><br>
+
+            📈
+
+            <br><br>
+
+            Reports Module
+
+            <br><br>
+
             Coming soon.
+
         </div>
 
     </section>
 
 
     <!-- SETTINGS -->
+
     <section id="settings" class="page">
 
         <section class="welcome">
-            <h1>Settings</h1>
-            <p>TwinFleet system settings.</p>
+
+            <h1>
+                Settings
+            </h1>
+
+            <p>
+                TwinFleet system settings.
+            </p>
+
         </section>
 
         <div class="empty">
-            ⚙️ Settings<br><br>
-            System configuration will be added later.
+
+            ⚙️
+
+            <br><br>
+
+            Settings
+
+            <br><br>
+
+            Coming soon.
+
         </div>
 
     </section>
@@ -600,65 +818,280 @@
 
 <!-- VEHICLE MODAL -->
 
-<div class="modal" id="vehicleModal">
+<div
+    class="modal"
+    id="vehicleModal">
 
     <div class="modal-content">
 
-        <h2 id="modalTitle">Add Vehicle</h2>
+        <h2 id="vehicleModalTitle">
+            Add Vehicle
+        </h2>
 
         <form id="vehicleForm">
 
             <div class="form-group">
-                <label>Fleet ID</label>
-                <input type="text" id="fleetId" placeholder="Example: TFL-001" required>
+
+                <label>
+                    Fleet ID
+                </label>
+
+                <input
+                    type="text"
+                    id="fleetId"
+                    placeholder="Example: TFL-001"
+                    required
+                >
+
             </div>
 
             <div class="form-group">
-                <label>Registration Number</label>
-                <input type="text" id="registration" placeholder="Example: GP 123-456" required>
+
+                <label>
+                    Registration Number
+                </label>
+
+                <input
+                    type="text"
+                    id="registration"
+                    placeholder="Example: GP 123-456"
+                    required
+                >
+
             </div>
 
             <div class="form-group">
-                <label>Vehicle Type</label>
+
+                <label>
+                    Vehicle Type
+                </label>
 
                 <select id="vehicleType" required>
-                    <option value="">Select vehicle type</option>
-                    <option>Truck</option>
-                    <option>Van</option>
-                    <option>Bus</option>
-                    <option>Car</option>
-                    <option>Trailer</option>
+
+                    <option value="">
+                        Select vehicle type
+                    </option>
+
+                    <option>
+                        Truck
+                    </option>
+
+                    <option>
+                        Van
+                    </option>
+
+                    <option>
+                        Bus
+                    </option>
+
+                    <option>
+                        Car
+                    </option>
+
+                    <option>
+                        Trailer
+                    </option>
+
                 </select>
+
             </div>
 
             <div class="form-group">
-                <label>Make & Model</label>
-                <input type="text" id="model" placeholder="Example: Toyota Hilux" required>
+
+                <label>
+                    Make & Model
+                </label>
+
+                <input
+                    type="text"
+                    id="model"
+                    placeholder="Example: Toyota Hilux"
+                    required
+                >
+
             </div>
 
             <div class="form-group">
-                <label>Year</label>
-                <input type="number" id="year" placeholder="Example: 2024" required>
+
+                <label>
+                    Year
+                </label>
+
+                <input
+                    type="number"
+                    id="year"
+                    placeholder="Example: 2024"
+                    required
+                >
+
             </div>
 
             <div class="form-group">
-                <label>Status</label>
 
-                <select id="status" required>
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                    <option value="Maintenance">Maintenance</option>
+                <label>
+                    Status
+                </label>
+
+                <select id="vehicleStatus" required>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                    <option value="Maintenance">
+                        Maintenance
+                    </option>
+
                 </select>
+
             </div>
 
             <div class="modal-actions">
-                <button type="button" class="btn cancel-btn" onclick="closeVehicleModal()">
+
+                <button
+                    type="button"
+                    class="btn cancel-btn"
+                    onclick="closeVehicleModal()"
+                >
                     Cancel
                 </button>
 
-                <button type="submit" class="btn">
+                <button
+                    type="submit"
+                    class="btn"
+                >
                     Save Vehicle
                 </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DRIVER MODAL -->
+
+<div
+    class="modal"
+    id="driverModal">
+
+    <div class="modal-content">
+
+        <h2 id="driverModalTitle">
+            Add Driver
+        </h2>
+
+        <form id="driverForm">
+
+            <div class="form-group">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="driverName"
+                    placeholder="Example: John Smith"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Licence Number
+                </label>
+
+                <input
+                    type="text"
+                    id="licenceNumber"
+                    placeholder="Example: DL123456"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="driverPhone"
+                    placeholder="Example: 071 234 5678"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Assigned Vehicle
+                </label>
+
+                <select id="assignedVehicle">
+
+                    <option value="">
+                        No vehicle assigned
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Driver Status
+                </label>
+
+                <select id="driverStatus" required>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                    <option value="On Leave">
+                        On Leave
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn cancel-btn"
+                    onclick="closeDriverModal()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Save Driver
+                </button>
+
             </div>
 
         </form>
@@ -670,69 +1103,167 @@
 
 <script>
 
-    let vehicles = JSON.parse(localStorage.getItem("twinfleetVehicles")) || [];
+    /* =========================
+       DATA
+    ========================= */
+
+    let vehicles =
+        JSON.parse(
+            localStorage.getItem("twinfleetVehicles")
+        ) || [];
+
+    let drivers =
+        JSON.parse(
+            localStorage.getItem("twinfleetDrivers")
+        ) || [];
 
     let editingVehicleId = null;
 
+    let editingDriverId = null;
+
+
+    /* =========================
+       MENU
+    ========================= */
 
     function toggleMenu() {
 
-        document.getElementById("sidebar").classList.toggle("active");
+        document
+            .getElementById("sidebar")
+            .classList.toggle("active");
 
     }
 
+
+    /* =========================
+       PAGE NAVIGATION
+    ========================= */
 
     function showPage(pageId, element) {
 
-        document.querySelectorAll(".page").forEach(page => {
-            page.classList.remove("active");
-        });
+        document
+            .querySelectorAll(".page")
+            .forEach(page => {
 
-        document.getElementById(pageId).classList.add("active");
+                page.classList.remove("active");
 
-        document.querySelectorAll(".sidebar a").forEach(link => {
-            link.classList.remove("active");
-        });
+            });
 
-        if (element) {
-            element.classList.add("active");
+
+        const page =
+            document.getElementById(pageId);
+
+        if (page) {
+
+            page.classList.add("active");
+
         }
 
-        document.getElementById("sidebar").classList.remove("active");
+
+        document
+            .querySelectorAll(".sidebar a")
+            .forEach(link => {
+
+                link.classList.remove("active");
+
+            });
+
+
+        if (element) {
+
+            element.classList.add("active");
+
+        }
+
+
+        document
+            .getElementById("sidebar")
+            .classList.remove("active");
+
 
         if (pageId === "vehicles") {
+
             renderVehicles();
+
+        }
+
+
+        if (pageId === "drivers") {
+
+            renderDrivers();
+
         }
 
     }
 
+
+    /* =========================
+       VEHICLES
+    ========================= */
 
     function openVehicleModal(vehicleId = null) {
 
         editingVehicleId = vehicleId;
 
-        document.getElementById("vehicleModal").classList.add("show");
+        document
+            .getElementById("vehicleModal")
+            .classList.add("show");
+
 
         if (vehicleId) {
 
-            const vehicle = vehicles.find(v => v.id === vehicleId);
+            const vehicle =
+                vehicles.find(
+                    v => v.id === vehicleId
+                );
 
             if (!vehicle) return;
 
-            document.getElementById("modalTitle").textContent = "Edit Vehicle";
 
-            document.getElementById("fleetId").value = vehicle.fleetId;
-            document.getElementById("registration").value = vehicle.registration;
-            document.getElementById("vehicleType").value = vehicle.type;
-            document.getElementById("model").value = vehicle.model;
-            document.getElementById("year").value = vehicle.year;
-            document.getElementById("status").value = vehicle.status;
+            document
+                .getElementById("vehicleModalTitle")
+                .textContent = "Edit Vehicle";
+
+
+            document
+                .getElementById("fleetId")
+                .value = vehicle.fleetId;
+
+
+            document
+                .getElementById("registration")
+                .value = vehicle.registration;
+
+
+            document
+                .getElementById("vehicleType")
+                .value = vehicle.type;
+
+
+            document
+                .getElementById("model")
+                .value = vehicle.model;
+
+
+            document
+                .getElementById("year")
+                .value = vehicle.year;
+
+
+            document
+                .getElementById("vehicleStatus")
+                .value = vehicle.status;
 
         } else {
 
-            document.getElementById("modalTitle").textContent = "Add Vehicle";
+            document
+                .getElementById("vehicleModalTitle")
+                .textContent = "Add Vehicle";
 
-            document.getElementById("vehicleForm").reset();
+
+            document
+                .getElementById("vehicleForm")
+                .reset();
 
         }
 
@@ -741,89 +1272,165 @@
 
     function closeVehicleModal() {
 
-        document.getElementById("vehicleModal").classList.remove("show");
+        document
+            .getElementById("vehicleModal")
+            .classList.remove("show");
 
-        document.getElementById("vehicleForm").reset();
+
+        document
+            .getElementById("vehicleForm")
+            .reset();
+
 
         editingVehicleId = null;
 
     }
 
 
-    document.getElementById("vehicleForm").addEventListener("submit", function(event) {
+    document
+        .getElementById("vehicleForm")
+        .addEventListener(
+            "submit",
+            function(event) {
 
-        event.preventDefault();
-
-        const vehicle = {
-
-            id: editingVehicleId || Date.now(),
-
-            fleetId: document.getElementById("fleetId").value,
-
-            registration: document.getElementById("registration").value,
-
-            type: document.getElementById("vehicleType").value,
-
-            model: document.getElementById("model").value,
-
-            year: document.getElementById("year").value,
-
-            status: document.getElementById("status").value
-
-        };
+                event.preventDefault();
 
 
-        if (editingVehicleId) {
+                const vehicle = {
 
-            const index = vehicles.findIndex(v => v.id === editingVehicleId);
+                    id:
+                        editingVehicleId ||
+                        Date.now(),
 
-            vehicles[index] = vehicle;
+                    fleetId:
+                        document
+                            .getElementById("fleetId")
+                            .value,
 
-        } else {
+                    registration:
+                        document
+                            .getElementById("registration")
+                            .value,
 
-            vehicles.push(vehicle);
+                    type:
+                        document
+                            .getElementById("vehicleType")
+                            .value,
 
-        }
+                    model:
+                        document
+                            .getElementById("model")
+                            .value,
+
+                    year:
+                        document
+                            .getElementById("year")
+                            .value,
+
+                    status:
+                        document
+                            .getElementById("vehicleStatus")
+                            .value
+
+                };
 
 
-        localStorage.setItem("twinfleetVehicles", JSON.stringify(vehicles));
+                if (editingVehicleId) {
 
-        closeVehicleModal();
+                    const index =
+                        vehicles.findIndex(
+                            v =>
+                                v.id ===
+                                editingVehicleId
+                        );
 
-        renderVehicles();
+                    if (index !== -1) {
 
-        updateDashboard();
+                        vehicles[index] =
+                            vehicle;
 
-        showPage("vehicles");
+                    }
 
-    });
+                } else {
+
+                    vehicles.push(vehicle);
+
+                }
+
+
+                localStorage.setItem(
+                    "twinfleetVehicles",
+                    JSON.stringify(vehicles)
+                );
+
+
+                closeVehicleModal();
+
+                renderVehicles();
+
+                updateDashboard();
+
+                updateVehicleDropdown();
+
+            }
+        );
 
 
     function renderVehicles() {
 
-        const list = document.getElementById("vehicleList");
+        const list =
+            document.getElementById(
+                "vehicleList"
+            );
 
-        const search = document.getElementById("vehicleSearch").value.toLowerCase();
 
-        const filtered = vehicles.filter(vehicle =>
+        const search =
+            (
+                document
+                    .getElementById(
+                        "vehicleSearch"
+                    )
+                    .value || ""
+            ).toLowerCase();
 
-            vehicle.fleetId.toLowerCase().includes(search) ||
 
-            vehicle.registration.toLowerCase().includes(search) ||
+        const filtered =
+            vehicles.filter(vehicle =>
 
-            vehicle.model.toLowerCase().includes(search)
+                vehicle.fleetId
+                    .toLowerCase()
+                    .includes(search) ||
 
-        );
+                vehicle.registration
+                    .toLowerCase()
+                    .includes(search) ||
+
+                vehicle.model
+                    .toLowerCase()
+                    .includes(search)
+
+            );
 
 
         if (filtered.length === 0) {
 
             list.innerHTML = `
+
                 <div class="empty">
-                    🚚<br><br>
-                    No vehicles found.<br><br>
-                    Add your first vehicle to TwinFleet.
+
+                    🚚
+
+                    <br><br>
+
+                    No vehicles found.
+
+                    <br><br>
+
+                    Add your first vehicle
+                    to TwinFleet.
+
                 </div>
+
             `;
 
             return;
@@ -831,97 +1438,680 @@
         }
 
 
-        list.innerHTML = filtered.map(vehicle => `
+        list.innerHTML =
+            filtered.map(vehicle => {
 
-            <div class="vehicle">
+                let statusClass =
+                    "inactive-status";
 
-                <div class="vehicle-header">
 
-                    <h3>
-                        ${vehicle.fleetId} — ${vehicle.model}
-                    </h3>
+                if (
+                    vehicle.status ===
+                    "Active"
+                ) {
 
-                    <span class="status ${vehicle.status === "Active" ? "active-status" : "inactive-status"}">
-                        ${vehicle.status}
-                    </span>
+                    statusClass =
+                        "active-status";
 
-                </div>
+                }
 
-                <div class="vehicle-details">
 
-                    <div>
-                        <strong>Registration</strong><br>
-                        ${vehicle.registration}
+                if (
+                    vehicle.status ===
+                    "Maintenance"
+                ) {
+
+                    statusClass =
+                        "maintenance-status";
+
+                }
+
+
+                return `
+
+                    <div class="vehicle">
+
+                        <div class="vehicle-header">
+
+                            <h3>
+                                ${vehicle.fleetId}
+                                —
+                                ${vehicle.model}
+                            </h3>
+
+                            <span
+                                class="status ${statusClass}">
+                                ${vehicle.status}
+                            </span>
+
+                        </div>
+
+                        <div class="vehicle-details">
+
+                            <div>
+                                <strong>
+                                    Registration
+                                </strong>
+
+                                <br>
+
+                                ${vehicle.registration}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Type
+                                </strong>
+
+                                <br>
+
+                                ${vehicle.type}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Year
+                                </strong>
+
+                                <br>
+
+                                ${vehicle.year}
+                            </div>
+
+                        </div>
+
+                        <div class="vehicle-actions">
+
+                            <button
+                                class="btn edit-btn"
+                                onclick="openVehicleModal(${vehicle.id})">
+                                Edit
+                            </button>
+
+                            <button
+                                class="btn delete-btn"
+                                onclick="deleteVehicle(${vehicle.id})">
+                                Delete
+                            </button>
+
+                        </div>
+
                     </div>
 
-                    <div>
-                        <strong>Type</strong><br>
-                        ${vehicle.type}
-                    </div>
+                `;
 
-                    <div>
-                        <strong>Year</strong><br>
-                        ${vehicle.year}
-                    </div>
-
-                </div>
-
-                <div class="vehicle-actions">
-
-                    <button
-                        class="btn edit-btn"
-                        onclick="openVehicleModal(${vehicle.id})">
-                        Edit
-                    </button>
-
-                    <button
-                        class="btn delete-btn"
-                        onclick="deleteVehicle(${vehicle.id})">
-                        Delete
-                    </button>
-
-                </div>
-
-            </div>
-
-        `).join("");
+            }).join("");
 
     }
 
 
     function deleteVehicle(id) {
 
-        const confirmed = confirm("Are you sure you want to delete this vehicle?");
+        const confirmed =
+            confirm(
+                "Are you sure you want to delete this vehicle?"
+            );
+
 
         if (!confirmed) return;
 
-        vehicles = vehicles.filter(vehicle => vehicle.id !== id);
 
-        localStorage.setItem("twinfleetVehicles", JSON.stringify(vehicles));
+        vehicles =
+            vehicles.filter(
+                vehicle =>
+                    vehicle.id !== id
+            );
+
+
+        localStorage.setItem(
+            "twinfleetVehicles",
+            JSON.stringify(vehicles)
+        );
+
+
+        /* Remove vehicle assignment
+           from drivers if necessary */
+
+        drivers =
+            drivers.map(driver => {
+
+                if (
+                    driver.vehicleId === id
+                ) {
+
+                    driver.vehicleId = "";
+
+                }
+
+                return driver;
+
+            });
+
+
+        localStorage.setItem(
+            "twinfleetDrivers",
+            JSON.stringify(drivers)
+        );
+
 
         renderVehicles();
+
+        renderDrivers();
+
+        updateDashboard();
+
+        updateVehicleDropdown();
+
+    }
+
+
+    /* =========================
+       DRIVER MANAGEMENT
+    ========================= */
+
+    function openDriverModal(driverId = null) {
+
+        editingDriverId = driverId;
+
+
+        updateVehicleDropdown();
+
+
+        document
+            .getElementById("driverModal")
+            .classList.add("show");
+
+
+        if (driverId) {
+
+            const driver =
+                drivers.find(
+                    d => d.id === driverId
+                );
+
+
+            if (!driver) return;
+
+
+            document
+                .getElementById("driverModalTitle")
+                .textContent =
+                "Edit Driver";
+
+
+            document
+                .getElementById("driverName")
+                .value =
+                driver.name;
+
+
+            document
+                .getElementById("licenceNumber")
+                .value =
+                driver.licence;
+
+
+            document
+                .getElementById("driverPhone")
+                .value =
+                driver.phone;
+
+
+            document
+                .getElementById("assignedVehicle")
+                .value =
+                driver.vehicleId || "";
+
+
+            document
+                .getElementById("driverStatus")
+                .value =
+                driver.status;
+
+        } else {
+
+            document
+                .getElementById("driverModalTitle")
+                .textContent =
+                "Add Driver";
+
+
+            document
+                .getElementById("driverForm")
+                .reset();
+
+        }
+
+    }
+
+
+    function closeDriverModal() {
+
+        document
+            .getElementById("driverModal")
+            .classList.remove("show");
+
+
+        document
+            .getElementById("driverForm")
+            .reset();
+
+
+        editingDriverId = null;
+
+    }
+
+
+    function updateVehicleDropdown() {
+
+        const dropdown =
+            document
+                .getElementById(
+                    "assignedVehicle"
+                );
+
+
+        dropdown.innerHTML = `
+
+            <option value="">
+                No vehicle assigned
+            </option>
+
+        `;
+
+
+        vehicles.forEach(vehicle => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                vehicle.id;
+
+
+            option.textContent =
+                `${vehicle.fleetId} — ${vehicle.model}`;
+
+
+            dropdown.appendChild(option);
+
+        });
+
+    }
+
+
+    document
+        .getElementById("driverForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const driver = {
+
+                    id:
+                        editingDriverId ||
+                        Date.now(),
+
+                    name:
+                        document
+                            .getElementById(
+                                "driverName"
+                            )
+                            .value,
+
+                    licence:
+                        document
+                            .getElementById(
+                                "licenceNumber"
+                            )
+                            .value,
+
+                    phone:
+                        document
+                            .getElementById(
+                                "driverPhone"
+                            )
+                            .value,
+
+                    vehicleId:
+                        document
+                            .getElementById(
+                                "assignedVehicle"
+                            )
+                            .value,
+
+                    status:
+                        document
+                            .getElementById(
+                                "driverStatus"
+                            )
+                            .value
+
+                };
+
+
+                if (editingDriverId) {
+
+                    const index =
+                        drivers.findIndex(
+                            d =>
+                                d.id ===
+                                editingDriverId
+                        );
+
+
+                    if (index !== -1) {
+
+                        drivers[index] =
+                            driver;
+
+                    }
+
+                } else {
+
+                    drivers.push(driver);
+
+                }
+
+
+                localStorage.setItem(
+                    "twinfleetDrivers",
+                    JSON.stringify(drivers)
+                );
+
+
+                closeDriverModal();
+
+                renderDrivers();
+
+                updateDashboard();
+
+            }
+        );
+
+
+    function renderDrivers() {
+
+        const list =
+            document.getElementById(
+                "driverList"
+            );
+
+
+        const search =
+            (
+                document
+                    .getElementById(
+                        "driverSearch"
+                    )
+                    .value || ""
+            ).toLowerCase();
+
+
+        const filtered =
+            drivers.filter(driver =>
+
+                driver.name
+                    .toLowerCase()
+                    .includes(search) ||
+
+                driver.licence
+                    .toLowerCase()
+                    .includes(search) ||
+
+                driver.phone
+                    .toLowerCase()
+                    .includes(search)
+
+            );
+
+
+        if (filtered.length === 0) {
+
+            list.innerHTML = `
+
+                <div class="empty">
+
+                    👨‍✈️
+
+                    <br><br>
+
+                    No drivers found.
+
+                    <br><br>
+
+                    Add your first driver
+                    to TwinFleet.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        list.innerHTML =
+            filtered.map(driver => {
+
+                let vehicleName =
+                    "No vehicle assigned";
+
+
+                if (driver.vehicleId) {
+
+                    const vehicle =
+                        vehicles.find(
+                            v =>
+                                v.id ==
+                                driver.vehicleId
+                        );
+
+
+                    if (vehicle) {
+
+                        vehicleName =
+                            `${vehicle.fleetId} — ${vehicle.model}`;
+
+                    }
+
+                }
+
+
+                const statusClass =
+                    driver.status ===
+                    "Active"
+                        ? "active-status"
+                        : "inactive-status";
+
+
+                return `
+
+                    <div class="driver">
+
+                        <div class="driver-header">
+
+                            <h3>
+                                ${driver.name}
+                            </h3>
+
+                            <span
+                                class="status ${statusClass}">
+                                ${driver.status}
+                            </span>
+
+                        </div>
+
+                        <div class="driver-details">
+
+                            <div>
+
+                                <strong>
+                                    Licence
+                                </strong>
+
+                                <br>
+
+                                ${driver.licence}
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Phone
+                                </strong>
+
+                                <br>
+
+                                ${driver.phone}
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Assigned Vehicle
+                                </strong>
+
+                                <br>
+
+                                ${vehicleName}
+
+                            </div>
+
+                        </div>
+
+                        <div class="driver-actions">
+
+                            <button
+                                class="btn edit-btn"
+                                onclick="openDriverModal(${driver.id})">
+                                Edit
+                            </button>
+
+                            <button
+                                class="btn delete-btn"
+                                onclick="deleteDriver(${driver.id})">
+                                Delete
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+    }
+
+
+    function deleteDriver(id) {
+
+        const confirmed =
+            confirm(
+                "Are you sure you want to delete this driver?"
+            );
+
+
+        if (!confirmed) return;
+
+
+        drivers =
+            drivers.filter(
+                driver =>
+                    driver.id !== id
+            );
+
+
+        localStorage.setItem(
+            "twinfleetDrivers",
+            JSON.stringify(drivers)
+        );
+
+
+        renderDrivers();
 
         updateDashboard();
 
     }
 
 
+    /* =========================
+       DASHBOARD
+    ========================= */
+
     function updateDashboard() {
 
-        document.getElementById("totalVehicles").textContent = vehicles.length;
+        document
+            .getElementById(
+                "totalVehicles"
+            )
+            .textContent =
+            vehicles.length;
 
-        const active = vehicles.filter(vehicle =>
-            vehicle.status === "Active"
-        ).length;
 
-        document.getElementById("activeVehicles").textContent = active;
+        const activeVehicles =
+            vehicles.filter(
+                vehicle =>
+                    vehicle.status ===
+                    "Active"
+            ).length;
+
+
+        document
+            .getElementById(
+                "activeVehicles"
+            )
+            .textContent =
+            activeVehicles;
+
+
+        document
+            .getElementById(
+                "totalDrivers"
+            )
+            .textContent =
+            drivers.length;
+
+
+        const activeDrivers =
+            drivers.filter(
+                driver =>
+                    driver.status ===
+                    "Active"
+            ).length;
+
+
+        document
+            .getElementById(
+                "activeDrivers"
+            )
+            .textContent =
+            activeDrivers;
 
     }
 
 
+    /* =========================
+       START APPLICATION
+    ========================= */
+
     updateDashboard();
 
     renderVehicles();
+
+    renderDrivers();
+
+    updateVehicleDropdown();
 
 </script>
 
