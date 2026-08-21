@@ -1,14 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TwinFleet | Fleet Management</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="TwinFleet - Fleet, driver and route management system.">
+<title>TwinFleet | Smart Fleet Management</title>
+
+<meta name="description"
+      content="TwinFleet smart fleet, driver, route and risk management system.">
 
 <style>
+
+/* =========================
+   GLOBAL
+========================= */
 
 * {
     box-sizing: border-box;
@@ -22,20 +30,34 @@ body {
     color: #17202a;
 }
 
-/* TOP BAR */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================
+   TOP BAR
+========================= */
 
 .topbar {
     height: 65px;
     background: #111827;
     color: white;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 20px;
+
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
+
     z-index: 1000;
 }
 
@@ -56,17 +78,26 @@ body {
     cursor: pointer;
 }
 
-/* SIDEBAR */
+
+/* =========================
+   SIDEBAR
+========================= */
 
 .sidebar {
     position: fixed;
+
     top: 65px;
     left: -250px;
+
     width: 250px;
     height: calc(100vh - 65px);
+
     background: #1f2937;
+
     padding: 20px 0;
+
     transition: 0.3s;
+
     z-index: 999;
 }
 
@@ -76,10 +107,15 @@ body {
 
 .sidebar a {
     display: block;
+
     color: #d1d5db;
+
     text-decoration: none;
+
     padding: 15px 25px;
+
     font-size: 16px;
+
     cursor: pointer;
 }
 
@@ -89,11 +125,16 @@ body {
     color: white;
 }
 
-/* MAIN */
+
+/* =========================
+   MAIN
+========================= */
 
 .main {
     padding: 90px 20px 40px;
+
     max-width: 1200px;
+
     margin: auto;
 }
 
@@ -118,53 +159,93 @@ body {
     color: #6b7280;
 }
 
-/* DASHBOARD */
+
+/* =========================
+   CARDS
+========================= */
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
     gap: 15px;
+
     margin-bottom: 30px;
 }
 
 .card {
     background: white;
+
     border-radius: 12px;
+
     padding: 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.08);
 }
 
 .card h3 {
     color: #6b7280;
+
     font-size: 14px;
+
     margin-bottom: 10px;
 }
 
 .number {
     font-size: 30px;
+
     font-weight: bold;
 }
 
+
+/* =========================
+   SECTION
+========================= */
+
 .section-title {
     margin-bottom: 15px;
+
     font-size: 20px;
 }
 
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+
 .actions {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
     gap: 15px;
+
     margin-bottom: 30px;
 }
 
 .action {
     background: white;
+
     border: none;
+
     border-radius: 12px;
+
     padding: 20px;
+
     cursor: pointer;
+
     text-align: left;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.08);
+
+    transition: 0.2s;
 }
 
 .action:hover {
@@ -173,6 +254,7 @@ body {
 
 .action-icon {
     font-size: 28px;
+
     margin-bottom: 10px;
 }
 
@@ -182,34 +264,52 @@ body {
 
 .action p {
     color: #6b7280;
+
     font-size: 13px;
 }
 
-/* TOOLBAR */
+
+/* =========================
+   TOOLBAR
+========================= */
 
 .toolbar {
     display: flex;
+
     gap: 10px;
+
     margin-bottom: 20px;
+
     flex-wrap: wrap;
 }
 
 .search {
     flex: 1;
+
     min-width: 200px;
+
     padding: 13px;
+
     border: 1px solid #d1d5db;
+
     border-radius: 8px;
+
     font-size: 15px;
 }
 
 .btn {
     border: none;
+
     padding: 13px 18px;
+
     border-radius: 8px;
+
     cursor: pointer;
+
     font-weight: bold;
+
     background: #111827;
+
     color: white;
 }
 
@@ -217,44 +317,65 @@ body {
     opacity: 0.9;
 }
 
-/* LISTS */
+
+/* =========================
+   LISTS
+========================= */
 
 .vehicle-list,
 .driver-list,
-.route-list {
+.route-list,
+.risk-list {
     display: grid;
+
     gap: 15px;
 }
 
 .vehicle,
 .driver,
-.route {
+.route,
+.risk-card {
     background: white;
+
     border-radius: 12px;
+
     padding: 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.08);
 }
 
 .vehicle-header,
 .driver-header,
-.route-header {
+.route-header,
+.risk-header {
     display: flex;
-    justify-content: space-between;
+
+    justify-content:
+        space-between;
+
     align-items: center;
+
     margin-bottom: 15px;
+
     gap: 10px;
 }
 
 .vehicle-header h3,
 .driver-header h3,
-.route-header h3 {
+.route-header h3,
+.risk-header h3 {
     font-size: 19px;
 }
 
 .status {
     padding: 6px 10px;
+
     border-radius: 20px;
+
     font-size: 12px;
+
     font-weight: bold;
 }
 
@@ -288,22 +409,48 @@ body {
     color: #92400e;
 }
 
+.low-risk {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.medium-risk {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.high-risk {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
 .vehicle-details,
 .driver-details,
-.route-details {
+.route-details,
+.risk-details {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
     gap: 10px;
+
     color: #6b7280;
+
     font-size: 14px;
 }
 
 .vehicle-actions,
 .driver-actions,
-.route-actions {
+.route-actions,
+.risk-actions {
     margin-top: 15px;
+
     display: flex;
+
     gap: 8px;
+
+    flex-wrap: wrap;
 }
 
 .edit-btn {
@@ -314,59 +461,184 @@ body {
     background: #dc2626;
 }
 
+.view-btn {
+    background: #7c3aed;
+}
+
 .empty {
     background: white;
+
     padding: 40px;
+
     text-align: center;
+
     border-radius: 12px;
+
     color: #6b7280;
 }
 
-/* SIMULATION */
+
+/* =========================
+   RISK DASHBOARD
+========================= */
+
+.risk-overview {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.risk-stat {
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.08);
+}
+
+.risk-stat h3 {
+    color: #6b7280;
+
+    font-size: 14px;
+
+    margin-bottom: 10px;
+}
+
+.risk-stat-number {
+    font-size: 28px;
+
+    font-weight: bold;
+}
+
+.risk-description {
+    margin-top: 15px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 8px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   RISK BAR
+========================= */
+
+.risk-score-container {
+    margin-top: 20px;
+}
+
+.risk-score-bar {
+    width: 100%;
+
+    height: 15px;
+
+    background: #e5e7eb;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.risk-score-fill {
+    height: 100%;
+
+    width: 0%;
+
+    transition: 0.5s;
+}
+
+.risk-score-label {
+    margin-top: 8px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   SIMULATION
+========================= */
 
 .simulation-card {
     background: white;
+
     border-radius: 15px;
+
     padding: 25px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+
+    box-shadow:
+        0 3px 15px
+        rgba(0,0,0,0.08);
+
     margin-bottom: 20px;
 }
 
 .simulation-select {
     width: 100%;
+
     padding: 14px;
+
     border: 1px solid #d1d5db;
+
     border-radius: 8px;
+
     margin-bottom: 20px;
+
     font-size: 15px;
 }
 
 .trip-route {
     text-align: center;
+
     padding: 25px 10px;
 }
 
 .location {
     font-size: 18px;
+
     font-weight: bold;
 }
 
 .route-line {
     margin: 20px auto;
+
     height: 5px;
+
     background: #d1d5db;
+
     border-radius: 5px;
+
     position: relative;
+
     max-width: 600px;
 }
 
 .route-dot {
     position: absolute;
+
     top: 50%;
-    transform: translateY(-50%);
+
+    transform:
+        translateY(-50%);
+
     width: 18px;
+
     height: 18px;
+
     background: #111827;
+
     border-radius: 50%;
 }
 
@@ -380,10 +652,17 @@ body {
 
 .vehicle-marker {
     position: absolute;
+
     top: 50%;
-    transform: translate(-50%, -50%);
+
+    transform:
+        translate(-50%, -50%);
+
     font-size: 25px;
-    transition: left 0.5s linear;
+
+    transition:
+        left 0.5s linear;
+
     left: 0%;
 }
 
@@ -393,50 +672,72 @@ body {
 
 .progress-bar {
     width: 100%;
+
     height: 18px;
+
     background: #e5e7eb;
+
     border-radius: 20px;
+
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
+
     width: 0%;
+
     background: #38bdf8;
+
     transition: width 0.5s linear;
 }
 
 .progress-text {
     text-align: center;
+
     margin-top: 10px;
+
     font-size: 25px;
+
     font-weight: bold;
 }
 
 .simulation-info {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
     gap: 12px;
+
     margin-top: 20px;
 }
 
 .info-box {
     background: #f8fafc;
+
     padding: 15px;
+
     border-radius: 10px;
+
     text-align: center;
 }
 
 .info-box strong {
     display: block;
+
     font-size: 18px;
+
     margin-top: 5px;
 }
 
 .simulation-buttons {
     display: flex;
+
     gap: 10px;
+
     flex-wrap: wrap;
+
     margin-top: 25px;
 }
 
@@ -456,16 +757,27 @@ body {
     background: #6b7280;
 }
 
-/* MODALS */
+
+/* =========================
+   MODALS
+========================= */
 
 .modal {
     display: none;
+
     position: fixed;
+
     inset: 0;
-    background: rgba(0,0,0,0.55);
+
+    background:
+        rgba(0,0,0,0.55);
+
     z-index: 2000;
+
     align-items: center;
+
     justify-content: center;
+
     padding: 20px;
 }
 
@@ -475,11 +787,17 @@ body {
 
 .modal-content {
     background: white;
+
     width: 100%;
+
     max-width: 500px;
+
     border-radius: 14px;
+
     padding: 25px;
+
     max-height: 90vh;
+
     overflow-y: auto;
 }
 
@@ -493,24 +811,41 @@ body {
 
 .form-group label {
     display: block;
+
     margin-bottom: 6px;
+
     font-weight: bold;
+
     font-size: 14px;
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
     width: 100%;
+
     padding: 12px;
+
     border: 1px solid #d1d5db;
+
     border-radius: 8px;
+
     font-size: 15px;
+}
+
+.form-group textarea {
+    min-height: 90px;
+
+    resize: vertical;
 }
 
 .modal-actions {
     display: flex;
+
     justify-content: flex-end;
+
     gap: 10px;
+
     margin-top: 20px;
 }
 
@@ -518,18 +853,28 @@ body {
     background: #6b7280;
 }
 
-/* ACTIVITY */
+
+/* =========================
+   ACTIVITY
+========================= */
 
 .activity {
     background: white;
+
     border-radius: 12px;
+
     padding: 20px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.08);
 }
 
 .activity-item {
     padding: 15px 0;
-    border-bottom: 1px solid #e5e7eb;
+
+    border-bottom:
+        1px solid #e5e7eb;
 }
 
 .activity-item:last-child {
@@ -538,25 +883,35 @@ body {
 
 .activity-item span {
     display: block;
+
     color: #6b7280;
+
     font-size: 13px;
+
     margin-top: 4px;
 }
 
-/* MOBILE */
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 800px) {
 
     .stats,
-    .actions {
-        grid-template-columns: repeat(2, 1fr);
+    .actions,
+    .risk-overview {
+        grid-template-columns:
+            repeat(2, 1fr);
     }
 
     .vehicle-details,
     .driver-details,
     .route-details,
+    .risk-details,
     .simulation-info {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns:
+            1fr 1fr;
     }
 
 }
@@ -564,13 +919,15 @@ body {
 @media (max-width: 500px) {
 
     .stats,
-    .actions {
+    .actions,
+    .risk-overview {
         grid-template-columns: 1fr;
     }
 
     .vehicle-details,
     .driver-details,
     .route-details,
+    .risk-details,
     .simulation-info {
         grid-template-columns: 1fr;
     }
@@ -578,51 +935,98 @@ body {
 }
 
 </style>
+
 </head>
 
 <body>
 
+
+<!-- =========================
+     TOP BAR
+========================= -->
+
 <header class="topbar">
 
     <div class="logo">
+
         Twin<span>Fleet</span>
+
     </div>
 
-    <button class="menu-btn" onclick="toggleMenu()">
+    <button
+        class="menu-btn"
+        onclick="toggleMenu()">
+
         ☰
+
     </button>
 
 </header>
 
 
-<nav class="sidebar" id="sidebar">
+<!-- =========================
+     SIDEBAR
+========================= -->
 
-    <a class="active" onclick="showPage('dashboard', this)">
+<nav
+    class="sidebar"
+    id="sidebar">
+
+    <a
+        class="active"
+        onclick="showPage('dashboard', this)">
+
         📊 Dashboard
+
     </a>
 
-    <a onclick="showPage('vehicles', this)">
+    <a
+        onclick="showPage('vehicles', this)">
+
         🚚 Vehicles
+
     </a>
 
-    <a onclick="showPage('drivers', this)">
+    <a
+        onclick="showPage('drivers', this)">
+
         👨‍✈️ Drivers
+
     </a>
 
-    <a onclick="showPage('routes', this)">
+    <a
+        onclick="showPage('routes', this)">
+
         🛣️ Routes
+
     </a>
 
-    <a onclick="showPage('simulation', this)">
+    <a
+        onclick="showPage('simulation', this)">
+
         🗺️ Route Simulation
+
     </a>
 
-    <a onclick="showPage('reports', this)">
+    <a
+        onclick="showPage('risk', this)">
+
+        ⚠️ Risk Management
+
+    </a>
+
+    <a
+        onclick="showPage('reports', this)">
+
         📈 Reports
+
     </a>
 
-    <a onclick="showPage('settings', this)">
+    <a
+        onclick="showPage('settings', this)">
+
         ⚙️ Settings
+
     </a>
 
 </nav>
@@ -631,9 +1035,13 @@ body {
 <main class="main">
 
 
-<!-- DASHBOARD -->
+<!-- =========================
+     DASHBOARD
+========================= -->
 
-<section id="dashboard" class="page active">
+<section
+    id="dashboard"
+    class="page active">
 
     <section class="welcome">
 
@@ -652,12 +1060,16 @@ body {
 
         <div class="card">
 
-            <h3>Total Vehicles</h3>
+            <h3>
+                Total Vehicles
+            </h3>
 
             <div
                 class="number"
                 id="totalVehicles">
+
                 0
+
             </div>
 
         </div>
@@ -665,12 +1077,16 @@ body {
 
         <div class="card">
 
-            <h3>Active Vehicles</h3>
+            <h3>
+                Active Vehicles
+            </h3>
 
             <div
                 class="number"
                 id="activeVehicles">
+
                 0
+
             </div>
 
         </div>
@@ -678,12 +1094,16 @@ body {
 
         <div class="card">
 
-            <h3>Drivers</h3>
+            <h3>
+                Drivers
+            </h3>
 
             <div
                 class="number"
                 id="totalDrivers">
+
                 0
+
             </div>
 
         </div>
@@ -691,12 +1111,16 @@ body {
 
         <div class="card">
 
-            <h3>Routes</h3>
+            <h3>
+                Routes
+            </h3>
 
             <div
                 class="number"
                 id="totalRoutes">
+
                 0
+
             </div>
 
         </div>
@@ -715,11 +1139,17 @@ body {
             class="action"
             onclick="openVehicleModal()">
 
-            <div class="action-icon">🚚</div>
+            <div class="action-icon">
+                🚚
+            </div>
 
-            <h3>Add Vehicle</h3>
+            <h3>
+                Add Vehicle
+            </h3>
 
-            <p>Register a new fleet vehicle.</p>
+            <p>
+                Register a new fleet vehicle.
+            </p>
 
         </button>
 
@@ -728,11 +1158,17 @@ body {
             class="action"
             onclick="openDriverModal()">
 
-            <div class="action-icon">👨‍✈️</div>
+            <div class="action-icon">
+                👨‍✈️
+            </div>
 
-            <h3>Add Driver</h3>
+            <h3>
+                Add Driver
+            </h3>
 
-            <p>Register a new driver.</p>
+            <p>
+                Register a new driver.
+            </p>
 
         </button>
 
@@ -741,24 +1177,36 @@ body {
             class="action"
             onclick="openRouteModal()">
 
-            <div class="action-icon">🛣️</div>
+            <div class="action-icon">
+                🛣️
+            </div>
 
-            <h3>Add Route</h3>
+            <h3>
+                Add Route
+            </h3>
 
-            <p>Create a transportation route.</p>
+            <p>
+                Create a transportation route.
+            </p>
 
         </button>
 
 
         <button
             class="action"
-            onclick="showPage('simulation')">
+            onclick="showPage('risk')">
 
-            <div class="action-icon">🗺️</div>
+            <div class="action-icon">
+                ⚠️
+            </div>
 
-            <h3>Route Simulation</h3>
+            <h3>
+                Risk Management
+            </h3>
 
-            <p>Simulate fleet journeys.</p>
+            <p>
+                Monitor route safety risks.
+            </p>
 
         </button>
 
@@ -814,11 +1262,11 @@ body {
         <div class="activity-item">
 
             <strong>
-                Route simulation module active
+                Smart Risk Management active
             </strong>
 
             <span>
-                Simulation • Ready
+                Safety • Monitoring
             </span>
 
         </div>
@@ -828,13 +1276,19 @@ body {
 </section>
 
 
-<!-- VEHICLES -->
+<!-- =========================
+     VEHICLES
+========================= -->
 
-<section id="vehicles" class="page">
+<section
+    id="vehicles"
+    class="page">
 
     <section class="welcome">
 
-        <h1>Vehicle Management</h1>
+        <h1>
+            Vehicle Management
+        </h1>
 
         <p>
             Add, search, edit and manage your fleet.
@@ -850,8 +1304,7 @@ body {
             id="vehicleSearch"
             class="search"
             placeholder="Search registration, make or model..."
-            oninput="renderVehicles()"
-        >
+            oninput="renderVehicles()">
 
 
         <button
@@ -873,13 +1326,19 @@ body {
 </section>
 
 
-<!-- DRIVERS -->
+<!-- =========================
+     DRIVERS
+========================= -->
 
-<section id="drivers" class="page">
+<section
+    id="drivers"
+    class="page">
 
     <section class="welcome">
 
-        <h1>Driver Management</h1>
+        <h1>
+            Driver Management
+        </h1>
 
         <p>
             Register drivers and assign them to fleet vehicles.
@@ -895,8 +1354,7 @@ body {
             id="driverSearch"
             class="search"
             placeholder="Search driver, licence or phone..."
-            oninput="renderDrivers()"
-        >
+            oninput="renderDrivers()">
 
 
         <button
@@ -918,13 +1376,19 @@ body {
 </section>
 
 
-<!-- ROUTES -->
+<!-- =========================
+     ROUTES
+========================= -->
 
-<section id="routes" class="page">
+<section
+    id="routes"
+    class="page">
 
     <section class="welcome">
 
-        <h1>Route Management</h1>
+        <h1>
+            Route Management
+        </h1>
 
         <p>
             Create and manage transportation routes.
@@ -940,8 +1404,7 @@ body {
             id="routeSearch"
             class="search"
             placeholder="Search route, origin or destination..."
-            oninput="renderRoutes()"
-        >
+            oninput="renderRoutes()">
 
 
         <button
@@ -963,9 +1426,13 @@ body {
 </section>
 
 
-<!-- SIMULATION -->
+<!-- =========================
+     SIMULATION
+========================= -->
 
-<section id="simulation" class="page">
+<section
+    id="simulation"
+    class="page">
 
     <section class="welcome">
 
@@ -1001,8 +1468,7 @@ body {
         </select>
 
 
-        <div
-            id="simulationArea">
+        <div id="simulationArea">
 
             <div class="empty">
 
@@ -1022,13 +1488,141 @@ body {
 </section>
 
 
-<!-- REPORTS -->
+<!-- =========================
+     RISK MANAGEMENT
+========================= -->
 
-<section id="reports" class="page">
+<section
+    id="risk"
+    class="page">
 
     <section class="welcome">
 
-        <h1>Reports</h1>
+        <h1>
+            ⚠️ Smart Risk Management
+        </h1>
+
+        <p>
+            Monitor and evaluate transportation route safety.
+        </p>
+
+    </section>
+
+
+    <section class="risk-overview">
+
+        <div class="risk-stat">
+
+            <h3>
+                Total Risk Assessments
+            </h3>
+
+            <div
+                class="risk-stat-number"
+                id="totalRisks">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="risk-stat">
+
+            <h3>
+                🟢 Low Risk
+            </h3>
+
+            <div
+                class="risk-stat-number"
+                id="lowRisks">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="risk-stat">
+
+            <h3>
+                🟡 Medium Risk
+            </h3>
+
+            <div
+                class="risk-stat-number"
+                id="mediumRisks">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="risk-stat">
+
+            <h3>
+                🔴 High Risk
+            </h3>
+
+            <div
+                class="risk-stat-number"
+                id="highRisks">
+
+                0
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="toolbar">
+
+        <input
+            type="text"
+            id="riskSearch"
+            class="search"
+            placeholder="Search route or risk..."
+            oninput="renderRisks()">
+
+
+        <button
+            class="btn"
+            onclick="openRiskModal()">
+
+            + Add Risk Assessment
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="riskList"
+        class="risk-list">
+    </div>
+
+</section>
+
+
+<!-- =========================
+     REPORTS
+========================= -->
+
+<section
+    id="reports"
+    class="page">
+
+    <section class="welcome">
+
+        <h1>
+            Reports
+        </h1>
 
         <p>
             Fleet performance and management reports.
@@ -1054,13 +1648,19 @@ body {
 </section>
 
 
-<!-- SETTINGS -->
+<!-- =========================
+     SETTINGS
+========================= -->
 
-<section id="settings" class="page">
+<section
+    id="settings"
+    class="page">
 
     <section class="welcome">
 
-        <h1>Settings</h1>
+        <h1>
+            Settings
+        </h1>
 
         <p>
             TwinFleet system settings.
@@ -1088,7 +1688,9 @@ body {
 </main>
 
 
-<!-- VEHICLE MODAL -->
+<!-- =========================
+     VEHICLE MODAL
+========================= -->
 
 <div
     class="modal"
@@ -1106,7 +1708,9 @@ body {
 
             <div class="form-group">
 
-                <label>Fleet ID</label>
+                <label>
+                    Fleet ID
+                </label>
 
                 <input
                     type="text"
@@ -1119,7 +1723,9 @@ body {
 
             <div class="form-group">
 
-                <label>Registration Number</label>
+                <label>
+                    Registration Number
+                </label>
 
                 <input
                     type="text"
@@ -1132,7 +1738,9 @@ body {
 
             <div class="form-group">
 
-                <label>Vehicle Type</label>
+                <label>
+                    Vehicle Type
+                </label>
 
                 <select
                     id="vehicleType"
@@ -1142,11 +1750,25 @@ body {
                         Select vehicle type
                     </option>
 
-                    <option>Truck</option>
-                    <option>Van</option>
-                    <option>Bus</option>
-                    <option>Car</option>
-                    <option>Trailer</option>
+                    <option>
+                        Truck
+                    </option>
+
+                    <option>
+                        Van
+                    </option>
+
+                    <option>
+                        Bus
+                    </option>
+
+                    <option>
+                        Car
+                    </option>
+
+                    <option>
+                        Trailer
+                    </option>
 
                 </select>
 
@@ -1155,7 +1777,9 @@ body {
 
             <div class="form-group">
 
-                <label>Make & Model</label>
+                <label>
+                    Make & Model
+                </label>
 
                 <input
                     type="text"
@@ -1168,7 +1792,9 @@ body {
 
             <div class="form-group">
 
-                <label>Year</label>
+                <label>
+                    Year
+                </label>
 
                 <input
                     type="number"
@@ -1181,15 +1807,25 @@ body {
 
             <div class="form-group">
 
-                <label>Status</label>
+                <label>
+                    Status
+                </label>
 
                 <select
                     id="vehicleStatus"
                     required>
 
-                    <option>Active</option>
-                    <option>Inactive</option>
-                    <option>Maintenance</option>
+                    <option>
+                        Active
+                    </option>
+
+                    <option>
+                        Inactive
+                    </option>
+
+                    <option>
+                        Maintenance
+                    </option>
 
                 </select>
 
@@ -1225,7 +1861,9 @@ body {
 </div>
 
 
-<!-- DRIVER MODAL -->
+<!-- =========================
+     DRIVER MODAL
+========================= -->
 
 <div
     class="modal"
@@ -1243,7 +1881,9 @@ body {
 
             <div class="form-group">
 
-                <label>Full Name</label>
+                <label>
+                    Full Name
+                </label>
 
                 <input
                     type="text"
@@ -1256,7 +1896,9 @@ body {
 
             <div class="form-group">
 
-                <label>Licence Number</label>
+                <label>
+                    Licence Number
+                </label>
 
                 <input
                     type="text"
@@ -1269,7 +1911,9 @@ body {
 
             <div class="form-group">
 
-                <label>Phone Number</label>
+                <label>
+                    Phone Number
+                </label>
 
                 <input
                     type="tel"
@@ -1282,7 +1926,9 @@ body {
 
             <div class="form-group">
 
-                <label>Assigned Vehicle</label>
+                <label>
+                    Assigned Vehicle
+                </label>
 
                 <select
                     id="assignedVehicle">
@@ -1298,15 +1944,25 @@ body {
 
             <div class="form-group">
 
-                <label>Driver Status</label>
+                <label>
+                    Driver Status
+                </label>
 
                 <select
                     id="driverStatus"
                     required>
 
-                    <option>Active</option>
-                    <option>Inactive</option>
-                    <option>On Leave</option>
+                    <option>
+                        Active
+                    </option>
+
+                    <option>
+                        Inactive
+                    </option>
+
+                    <option>
+                        On Leave
+                    </option>
 
                 </select>
 
@@ -1342,7 +1998,9 @@ body {
 </div>
 
 
-<!-- ROUTE MODAL -->
+<!-- =========================
+     ROUTE MODAL
+========================= -->
 
 <div
     class="modal"
@@ -1360,7 +2018,9 @@ body {
 
             <div class="form-group">
 
-                <label>Route ID</label>
+                <label>
+                    Route ID
+                </label>
 
                 <input
                     type="text"
@@ -1373,7 +2033,9 @@ body {
 
             <div class="form-group">
 
-                <label>Origin</label>
+                <label>
+                    Origin
+                </label>
 
                 <input
                     type="text"
@@ -1386,7 +2048,9 @@ body {
 
             <div class="form-group">
 
-                <label>Destination</label>
+                <label>
+                    Destination
+                </label>
 
                 <input
                     type="text"
@@ -1399,7 +2063,9 @@ body {
 
             <div class="form-group">
 
-                <label>Distance (km)</label>
+                <label>
+                    Distance (km)
+                </label>
 
                 <input
                     type="number"
@@ -1414,7 +2080,9 @@ body {
 
             <div class="form-group">
 
-                <label>Estimated Travel Time</label>
+                <label>
+                    Estimated Travel Time
+                </label>
 
                 <input
                     type="text"
@@ -1427,7 +2095,9 @@ body {
 
             <div class="form-group">
 
-                <label>Assigned Vehicle</label>
+                <label>
+                    Assigned Vehicle
+                </label>
 
                 <select id="routeVehicle">
 
@@ -1442,7 +2112,9 @@ body {
 
             <div class="form-group">
 
-                <label>Assigned Driver</label>
+                <label>
+                    Assigned Driver
+                </label>
 
                 <select id="routeDriver">
 
@@ -1457,16 +2129,29 @@ body {
 
             <div class="form-group">
 
-                <label>Route Status</label>
+                <label>
+                    Route Status
+                </label>
 
                 <select
                     id="routeStatus"
                     required>
 
-                    <option>Planned</option>
-                    <option>Active</option>
-                    <option>Completed</option>
-                    <option>Cancelled</option>
+                    <option>
+                        Planned
+                    </option>
+
+                    <option>
+                        Active
+                    </option>
+
+                    <option>
+                        Completed
+                    </option>
+
+                    <option>
+                        Cancelled
+                    </option>
 
                 </select>
 
@@ -1502,11 +2187,200 @@ body {
 </div>
 
 
+<!-- =========================
+     RISK MODAL
+========================= -->
+
+<div
+    class="modal"
+    id="riskModal">
+
+    <div class="modal-content">
+
+        <h2 id="riskModalTitle">
+            Add Risk Assessment
+        </h2>
+
+
+        <form id="riskForm">
+
+
+            <div class="form-group">
+
+                <label>
+                    Select Route
+                </label>
+
+                <select
+                    id="riskRoute"
+                    required>
+
+                    <option value="">
+                        Select a route
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Risk Level
+                </label>
+
+                <select
+                    id="riskLevel"
+                    required>
+
+                    <option value="">
+                        Select risk level
+                    </option>
+
+                    <option value="Low">
+                        🟢 Low
+                    </option>
+
+                    <option value="Medium">
+                        🟡 Medium
+                    </option>
+
+                    <option value="High">
+                        🔴 High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Risk Score
+                </label>
+
+                <input
+                    type="number"
+                    id="riskScore"
+                    min="0"
+                    max="100"
+                    placeholder="Example: 35"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Risk Type
+                </label>
+
+                <select
+                    id="riskType"
+                    required>
+
+                    <option value="">
+                        Select risk type
+                    </option>
+
+                    <option>
+                        Traffic
+                    </option>
+
+                    <option>
+                        Road Condition
+                    </option>
+
+                    <option>
+                        Weather
+                    </option>
+
+                    <option>
+                        Accident Zone
+                    </option>
+
+                    <option>
+                        Security
+                    </option>
+
+                    <option>
+                        Driver Fatigue
+                    </option>
+
+                    <option>
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Risk Description
+                </label>
+
+                <textarea
+                    id="riskDescription"
+                    placeholder="Describe the identified risk..."
+                    required></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Recommended Action
+                </label>
+
+                <textarea
+                    id="riskAction"
+                    placeholder="Example: Reduce speed and monitor traffic."
+                    required></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn cancel-btn"
+                    onclick="closeRiskModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn">
+
+                    Save Assessment
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
 <script>
 
-/* =========================
+/* =====================================================
    DATA
-========================= */
+===================================================== */
 
 let vehicles =
     JSON.parse(
@@ -1532,14 +2406,26 @@ let routes =
     ) || [];
 
 
+let risks =
+    JSON.parse(
+        localStorage.getItem(
+            "twinfleetRisks"
+        )
+    ) || [];
+
+
 let editingVehicleId = null;
 
 let editingDriverId = null;
 
 let editingRouteId = null;
 
+let editingRiskId = null;
 
-/* SIMULATION */
+
+/* =====================================================
+   SIMULATION VARIABLES
+===================================================== */
 
 let simulationTimer = null;
 
@@ -1550,9 +2436,9 @@ let simulationStatus = "Ready";
 let selectedSimulationRoute = null;
 
 
-/* =========================
+/* =====================================================
    MENU
-========================= */
+===================================================== */
 
 function toggleMenu() {
 
@@ -1563,21 +2449,26 @@ function toggleMenu() {
 }
 
 
-/* =========================
+/* =====================================================
    NAVIGATION
-========================= */
+===================================================== */
 
-function showPage(pageId, element) {
+function showPage(
+    pageId,
+    element
+) {
 
     document
         .querySelectorAll(".page")
-        .forEach(page => {
+        .forEach(
+            page => {
 
-            page.classList.remove(
-                "active"
-            );
+                page.classList.remove(
+                    "active"
+                );
 
-        });
+            }
+        );
 
 
     const page =
@@ -1599,13 +2490,15 @@ function showPage(pageId, element) {
         .querySelectorAll(
             ".sidebar a"
         )
-        .forEach(link => {
+        .forEach(
+            link => {
 
-            link.classList.remove(
-                "active"
-            );
+                link.classList.remove(
+                    "active"
+                );
 
-        });
+            }
+        );
 
 
     if (element) {
@@ -1624,39 +2517,65 @@ function showPage(pageId, element) {
         );
 
 
-    if (pageId === "vehicles") {
+    if (
+        pageId ===
+        "vehicles"
+    ) {
 
         renderVehicles();
 
     }
 
 
-    if (pageId === "drivers") {
+    if (
+        pageId ===
+        "drivers"
+    ) {
 
         renderDrivers();
 
     }
 
 
-    if (pageId === "routes") {
+    if (
+        pageId ===
+        "routes"
+    ) {
 
         renderRoutes();
 
     }
 
 
-    if (pageId === "simulation") {
+    if (
+        pageId ===
+        "simulation"
+    ) {
 
         populateSimulationRoutes();
+
+    }
+
+
+    if (
+        pageId ===
+        "risk"
+    ) {
+
+        populateRiskRoutes();
+
+        renderRisks();
+
+        updateRiskStats();
 
     }
 
 }
 
 
-/* =========================
+/* =====================================================
    VEHICLES
-========================= */
+===================================================== */
 
 function openVehicleModal(
     vehicleId = null
@@ -1670,7 +2589,9 @@ function openVehicleModal(
         .getElementById(
             "vehicleModal"
         )
-        .classList.add("show");
+        .classList.add(
+            "show"
+        );
 
 
     if (vehicleId) {
@@ -1848,7 +2769,9 @@ document
             };
 
 
-            if (editingVehicleId) {
+            if (
+                editingVehicleId
+            ) {
 
                 const index =
                     vehicles.findIndex(
@@ -1858,7 +2781,9 @@ document
                     );
 
 
-                if (index !== -1) {
+                if (
+                    index !== -1
+                ) {
 
                     vehicles[index] =
                         vehicle;
@@ -1902,14 +2827,17 @@ function renderVehicles() {
         );
 
 
+    const searchElement =
+        document.getElementById(
+            "vehicleSearch"
+        );
+
+
     const search =
         (
-            document
-                .getElementById(
-                    "vehicleSearch"
-                )
-                .value ||
-            ""
+            searchElement
+                ? searchElement.value
+                : ""
         ).toLowerCase();
 
 
@@ -1917,17 +2845,27 @@ function renderVehicles() {
         vehicles.filter(
             vehicle =>
 
-                vehicle.fleetId
-                    .toLowerCase()
-                    .includes(search) ||
+                String(
+                    vehicle.fleetId
+                )
+                .toLowerCase()
+                .includes(search)
 
-                vehicle.registration
-                    .toLowerCase()
-                    .includes(search) ||
+                ||
 
-                vehicle.model
-                    .toLowerCase()
-                    .includes(search)
+                String(
+                    vehicle.registration
+                )
+                .toLowerCase()
+                .includes(search)
+
+                ||
+
+                String(
+                    vehicle.model
+                )
+                .toLowerCase()
+                .includes(search)
 
         );
 
@@ -1958,113 +2896,127 @@ function renderVehicles() {
 
     list.innerHTML =
         filtered
-            .map(vehicle => {
+            .map(
+                vehicle => {
 
-                let statusClass =
-                    "inactive-status";
+                    let statusClass =
+                        "inactive-status";
 
 
-                if (
-                    vehicle.status ===
-                    "Active"
-                ) {
+                    if (
+                        vehicle.status ===
+                        "Active"
+                    ) {
 
-                    statusClass =
-                        "active-status";
+                        statusClass =
+                            "active-status";
+
+                    }
+
+
+                    if (
+                        vehicle.status ===
+                        "Maintenance"
+                    ) {
+
+                        statusClass =
+                            "maintenance-status";
+
+                    }
+
+
+                    return `
+
+                        <div class="vehicle">
+
+                            <div class="vehicle-header">
+
+                                <h3>
+                                    ${vehicle.fleetId}
+                                    —
+                                    ${vehicle.model}
+                                </h3>
+
+                                <span
+                                    class="status ${statusClass}">
+
+                                    ${vehicle.status}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="vehicle-details">
+
+                                <div>
+
+                                    <strong>
+                                        Registration
+                                    </strong>
+
+                                    <br>
+
+                                    ${vehicle.registration}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Type
+                                    </strong>
+
+                                    <br>
+
+                                    ${vehicle.type}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Year
+                                    </strong>
+
+                                    <br>
+
+                                    ${vehicle.year}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="vehicle-actions">
+
+                                <button
+                                    class="btn edit-btn"
+                                    onclick="openVehicleModal(${vehicle.id})">
+
+                                    Edit
+
+                                </button>
+
+
+                                <button
+                                    class="btn delete-btn"
+                                    onclick="deleteVehicle(${vehicle.id})">
+
+                                    Delete
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    `;
 
                 }
-
-
-                if (
-                    vehicle.status ===
-                    "Maintenance"
-                ) {
-
-                    statusClass =
-                        "maintenance-status";
-
-                }
-
-
-                return `
-
-                    <div class="vehicle">
-
-                        <div class="vehicle-header">
-
-                            <h3>
-                                ${vehicle.fleetId}
-                                —
-                                ${vehicle.model}
-                            </h3>
-
-                            <span
-                                class="status ${statusClass}">
-
-                                ${vehicle.status}
-
-                            </span>
-
-                        </div>
-
-
-                        <div class="vehicle-details">
-
-                            <div>
-                                <strong>
-                                    Registration
-                                </strong>
-                                <br>
-                                ${vehicle.registration}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Type
-                                </strong>
-                                <br>
-                                ${vehicle.type}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Year
-                                </strong>
-                                <br>
-                                ${vehicle.year}
-                            </div>
-
-                        </div>
-
-
-                        <div class="vehicle-actions">
-
-                            <button
-                                class="btn edit-btn"
-                                onclick="openVehicleModal(${vehicle.id})">
-
-                                Edit
-
-                            </button>
-
-
-                            <button
-                                class="btn delete-btn"
-                                onclick="deleteVehicle(${vehicle.id})">
-
-                                Delete
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                `;
-
-            })
+            )
             .join("");
 
 }
@@ -2084,14 +3036,6 @@ function deleteVehicle(id) {
             vehicle =>
                 vehicle.id !== id
         );
-
-
-    localStorage.setItem(
-        "twinfleetVehicles",
-        JSON.stringify(
-            vehicles
-        )
-    );
 
 
     drivers =
@@ -2135,6 +3079,14 @@ function deleteVehicle(id) {
 
 
     localStorage.setItem(
+        "twinfleetVehicles",
+        JSON.stringify(
+            vehicles
+        )
+    );
+
+
+    localStorage.setItem(
         "twinfleetDrivers",
         JSON.stringify(
             drivers
@@ -2163,9 +3115,9 @@ function deleteVehicle(id) {
 }
 
 
-/* =========================
+/* =====================================================
    DRIVERS
-========================= */
+===================================================== */
 
 function openDriverModal(
     driverId = null
@@ -2406,14 +3358,17 @@ function renderDrivers() {
         );
 
 
+    const searchElement =
+        document.getElementById(
+            "driverSearch"
+        );
+
+
     const search =
         (
-            document
-                .getElementById(
-                    "driverSearch"
-                )
-                .value ||
-            ""
+            searchElement
+                ? searchElement.value
+                : ""
         ).toLowerCase();
 
 
@@ -2421,17 +3376,27 @@ function renderDrivers() {
         drivers.filter(
             driver =>
 
-                driver.name
-                    .toLowerCase()
-                    .includes(search) ||
+                String(
+                    driver.name
+                )
+                .toLowerCase()
+                .includes(search)
 
-                driver.licence
-                    .toLowerCase()
-                    .includes(search) ||
+                ||
 
-                driver.phone
-                    .toLowerCase()
-                    .includes(search)
+                String(
+                    driver.licence
+                )
+                .toLowerCase()
+                .includes(search)
+
+                ||
+
+                String(
+                    driver.phone
+                )
+                .toLowerCase()
+                .includes(search)
 
         );
 
@@ -2462,120 +3427,134 @@ function renderDrivers() {
 
     list.innerHTML =
         filtered
-            .map(driver => {
+            .map(
+                driver => {
 
-                let vehicleName =
-                    "No vehicle assigned";
-
-
-                if (
-                    driver.vehicleId
-                ) {
-
-                    const vehicle =
-                        vehicles.find(
-                            v =>
-                                v.id ==
-                                driver.vehicleId
-                        );
+                    let vehicleName =
+                        "No vehicle assigned";
 
 
-                    if (vehicle) {
+                    if (
+                        driver.vehicleId
+                    ) {
 
-                        vehicleName =
-                            `${vehicle.fleetId} — ${vehicle.model}`;
+                        const vehicle =
+                            vehicles.find(
+                                v =>
+                                    v.id ==
+                                    driver.vehicleId
+                            );
+
+
+                        if (vehicle) {
+
+                            vehicleName =
+                                `${vehicle.fleetId} — ${vehicle.model}`;
+
+                        }
 
                     }
 
+
+                    const statusClass =
+                        driver.status ===
+                        "Active"
+
+                            ? "active-status"
+
+                            : "inactive-status";
+
+
+                    return `
+
+                        <div class="driver">
+
+                            <div class="driver-header">
+
+                                <h3>
+                                    ${driver.name}
+                                </h3>
+
+                                <span
+                                    class="status ${statusClass}">
+
+                                    ${driver.status}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="driver-details">
+
+                                <div>
+
+                                    <strong>
+                                        Licence
+                                    </strong>
+
+                                    <br>
+
+                                    ${driver.licence}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Phone
+                                    </strong>
+
+                                    <br>
+
+                                    ${driver.phone}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Assigned Vehicle
+                                    </strong>
+
+                                    <br>
+
+                                    ${vehicleName}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="driver-actions">
+
+                                <button
+                                    class="btn edit-btn"
+                                    onclick="openDriverModal(${driver.id})">
+
+                                    Edit
+
+                                </button>
+
+
+                                <button
+                                    class="btn delete-btn"
+                                    onclick="deleteDriver(${driver.id})">
+
+                                    Delete
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
                 }
-
-
-                const statusClass =
-                    driver.status ===
-                    "Active"
-
-                        ? "active-status"
-
-                        : "inactive-status";
-
-
-                return `
-
-                    <div class="driver">
-
-                        <div class="driver-header">
-
-                            <h3>
-                                ${driver.name}
-                            </h3>
-
-                            <span
-                                class="status ${statusClass}">
-
-                                ${driver.status}
-
-                            </span>
-
-                        </div>
-
-
-                        <div class="driver-details">
-
-                            <div>
-                                <strong>
-                                    Licence
-                                </strong>
-                                <br>
-                                ${driver.licence}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Phone
-                                </strong>
-                                <br>
-                                ${driver.phone}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Assigned Vehicle
-                                </strong>
-                                <br>
-                                ${vehicleName}
-                            </div>
-
-                        </div>
-
-
-                        <div class="driver-actions">
-
-                            <button
-                                class="btn edit-btn"
-                                onclick="openDriverModal(${driver.id})">
-
-                                Edit
-
-                            </button>
-
-
-                            <button
-                                class="btn delete-btn"
-                                onclick="deleteDriver(${driver.id})">
-
-                                Delete
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                `;
-
-            })
+            )
             .join("");
 
 }
@@ -2644,9 +3623,9 @@ function deleteDriver(id) {
 }
 
 
-/* =========================
+/* =====================================================
    DROPDOWNS
-========================= */
+===================================================== */
 
 function updateAssignmentDropdowns() {
 
@@ -2769,9 +3748,9 @@ function updateAssignmentDropdowns() {
 }
 
 
-/* =========================
+/* =====================================================
    ROUTES
-========================= */
+===================================================== */
 
 function openRouteModal(
     routeId = null
@@ -3046,6 +4025,8 @@ document
 
             populateSimulationRoutes();
 
+            populateRiskRoutes();
+
         }
     );
 
@@ -3058,14 +4039,17 @@ function renderRoutes() {
         );
 
 
+    const searchElement =
+        document.getElementById(
+            "routeSearch"
+        );
+
+
     const search =
         (
-            document
-                .getElementById(
-                    "routeSearch"
-                )
-                .value ||
-            ""
+            searchElement
+                ? searchElement.value
+                : ""
         ).toLowerCase();
 
 
@@ -3073,17 +4057,27 @@ function renderRoutes() {
         routes.filter(
             route =>
 
-                route.routeCode
-                    .toLowerCase()
-                    .includes(search) ||
+                String(
+                    route.routeCode
+                )
+                .toLowerCase()
+                .includes(search)
 
-                route.origin
-                    .toLowerCase()
-                    .includes(search) ||
+                ||
 
-                route.destination
-                    .toLowerCase()
-                    .includes(search)
+                String(
+                    route.origin
+                )
+                .toLowerCase()
+                .includes(search)
+
+                ||
+
+                String(
+                    route.destination
+                )
+                .toLowerCase()
+                .includes(search)
 
         );
 
@@ -3114,212 +4108,238 @@ function renderRoutes() {
 
     list.innerHTML =
         filtered
-            .map(route => {
+            .map(
+                route => {
 
-                let vehicleName =
-                    "No vehicle assigned";
-
-
-                let driverName =
-                    "No driver assigned";
+                    let vehicleName =
+                        "No vehicle assigned";
 
 
-                if (
-                    route.vehicleId
-                ) {
-
-                    const vehicle =
-                        vehicles.find(
-                            v =>
-                                v.id ==
-                                route.vehicleId
-                        );
+                    let driverName =
+                        "No driver assigned";
 
 
-                    if (vehicle) {
+                    if (
+                        route.vehicleId
+                    ) {
 
-                        vehicleName =
-                            `${vehicle.fleetId} — ${vehicle.model}`;
-
-                    }
-
-                }
-
-
-                if (
-                    route.driverId
-                ) {
-
-                    const driver =
-                        drivers.find(
-                            d =>
-                                d.id ==
-                                route.driverId
-                        );
+                        const vehicle =
+                            vehicles.find(
+                                v =>
+                                    v.id ==
+                                    route.vehicleId
+                            );
 
 
-                    if (driver) {
+                        if (vehicle) {
 
-                        driverName =
-                            driver.name;
+                            vehicleName =
+                                `${vehicle.fleetId} — ${vehicle.model}`;
+
+                        }
 
                     }
 
-                }
+
+                    if (
+                        route.driverId
+                    ) {
+
+                        const driver =
+                            drivers.find(
+                                d =>
+                                    d.id ==
+                                    route.driverId
+                            );
 
 
-                let statusClass =
-                    "planned-status";
+                        if (driver) {
+
+                            driverName =
+                                driver.name;
+
+                        }
+
+                    }
 
 
-                if (
-                    route.status ===
-                    "Active"
-                ) {
-
-                    statusClass =
-                        "active-status";
-
-                }
+                    let statusClass =
+                        "planned-status";
 
 
-                if (
-                    route.status ===
-                    "Completed"
-                ) {
+                    if (
+                        route.status ===
+                        "Active"
+                    ) {
 
-                    statusClass =
-                        "completed-status";
+                        statusClass =
+                            "active-status";
 
-                }
-
-
-                if (
-                    route.status ===
-                    "Cancelled"
-                ) {
-
-                    statusClass =
-                        "inactive-status";
-
-                }
+                    }
 
 
-                return `
+                    if (
+                        route.status ===
+                        "Completed"
+                    ) {
 
-                    <div class="route">
+                        statusClass =
+                            "completed-status";
 
-                        <div class="route-header">
-
-                            <h3>
-
-                                ${route.routeCode}
-
-                                —
-
-                                ${route.origin}
-
-                                →
-
-                                ${route.destination}
-
-                            </h3>
+                    }
 
 
-                            <span
-                                class="status ${statusClass}">
+                    if (
+                        route.status ===
+                        "Cancelled"
+                    ) {
 
-                                ${route.status}
+                        statusClass =
+                            "inactive-status";
 
-                            </span>
+                    }
+
+
+                    return `
+
+                        <div class="route">
+
+                            <div class="route-header">
+
+                                <h3>
+
+                                    ${route.routeCode}
+
+                                    —
+
+                                    ${route.origin}
+
+                                    →
+
+                                    ${route.destination}
+
+                                </h3>
+
+
+                                <span
+                                    class="status ${statusClass}">
+
+                                    ${route.status}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="route-details">
+
+                                <div>
+
+                                    <strong>
+                                        Distance
+                                    </strong>
+
+                                    <br>
+
+                                    ${route.distance} km
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Travel Time
+                                    </strong>
+
+                                    <br>
+
+                                    ${route.time}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Vehicle
+                                    </strong>
+
+                                    <br>
+
+                                    ${vehicleName}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Driver
+                                    </strong>
+
+                                    <br>
+
+                                    ${driverName}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Origin
+                                    </strong>
+
+                                    <br>
+
+                                    ${route.origin}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Destination
+                                    </strong>
+
+                                    <br>
+
+                                    ${route.destination}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="route-actions">
+
+                                <button
+                                    class="btn edit-btn"
+                                    onclick="openRouteModal(${route.id})">
+
+                                    Edit
+
+                                </button>
+
+
+                                <button
+                                    class="btn delete-btn"
+                                    onclick="deleteRoute(${route.id})">
+
+                                    Delete
+
+                                </button>
+
+                            </div>
 
                         </div>
 
+                    `;
 
-                        <div class="route-details">
-
-                            <div>
-                                <strong>
-                                    Distance
-                                </strong>
-                                <br>
-                                ${route.distance} km
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Travel Time
-                                </strong>
-                                <br>
-                                ${route.time}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Vehicle
-                                </strong>
-                                <br>
-                                ${vehicleName}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Driver
-                                </strong>
-                                <br>
-                                ${driverName}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Origin
-                                </strong>
-                                <br>
-                                ${route.origin}
-                            </div>
-
-
-                            <div>
-                                <strong>
-                                    Destination
-                                </strong>
-                                <br>
-                                ${route.destination}
-                            </div>
-
-                        </div>
-
-
-                        <div class="route-actions">
-
-                            <button
-                                class="btn edit-btn"
-                                onclick="openRouteModal(${route.id})">
-
-                                Edit
-
-                            </button>
-
-
-                            <button
-                                class="btn delete-btn"
-                                onclick="deleteRoute(${route.id})">
-
-                                Delete
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                `;
-
-            })
+                }
+            )
             .join("");
 
 }
@@ -3341,10 +4361,25 @@ function deleteRoute(id) {
         );
 
 
+    risks =
+        risks.filter(
+            risk =>
+                risk.routeId != id
+        );
+
+
     localStorage.setItem(
         "twinfleetRoutes",
         JSON.stringify(
             routes
+        )
+    );
+
+
+    localStorage.setItem(
+        "twinfleetRisks",
+        JSON.stringify(
+            risks
         )
     );
 
@@ -3355,12 +4390,18 @@ function deleteRoute(id) {
 
     populateSimulationRoutes();
 
+    populateRiskRoutes();
+
+    renderRisks();
+
+    updateRiskStats();
+
 }
 
 
-/* =========================
+/* =====================================================
    SIMULATION
-========================= */
+===================================================== */
 
 function populateSimulationRoutes() {
 
@@ -3466,9 +4507,12 @@ function loadSimulation() {
     ) return;
 
 
-    simulationProgress = 0;
+    simulationProgress =
+        0;
 
-    simulationStatus = "Ready";
+
+    simulationStatus =
+        "Ready";
 
 
     renderSimulation();
@@ -3625,7 +4669,9 @@ function renderSimulation() {
                 class="progress-text"
                 id="progressText">
 
-                ${Math.round(simulationProgress)}%
+                ${Math.round(
+                    simulationProgress
+                )}%
 
             </div>
 
@@ -3785,8 +4831,6 @@ function renderSimulation() {
 }
 
 
-/* START */
-
 function startSimulation() {
 
     if (
@@ -3854,8 +4898,6 @@ function startSimulation() {
 }
 
 
-/* PAUSE */
-
 function pauseSimulation() {
 
     if (
@@ -3875,8 +4917,6 @@ function pauseSimulation() {
 }
 
 
-/* COMPLETE */
-
 function completeSimulation() {
 
     stopSimulation();
@@ -3894,8 +4934,6 @@ function completeSimulation() {
 
 }
 
-
-/* RESET */
 
 function resetSimulation() {
 
@@ -3915,8 +4953,6 @@ function resetSimulation() {
 }
 
 
-/* STOP TIMER */
-
 function stopSimulation() {
 
     if (
@@ -3934,8 +4970,6 @@ function stopSimulation() {
 
 }
 
-
-/* UPDATE */
 
 function updateSimulationDisplay() {
 
@@ -4034,9 +5068,785 @@ function updateSimulationDisplay() {
 }
 
 
-/* =========================
+/* =====================================================
+   RISK MANAGEMENT
+===================================================== */
+
+function openRiskModal(
+    riskId = null
+) {
+
+    editingRiskId =
+        riskId;
+
+
+    populateRiskRoutes();
+
+
+    document
+        .getElementById(
+            "riskModal"
+        )
+        .classList.add(
+            "show"
+        );
+
+
+    if (riskId) {
+
+        const risk =
+            risks.find(
+                r =>
+                    r.id ===
+                    riskId
+            );
+
+
+        if (!risk) return;
+
+
+        document
+            .getElementById(
+                "riskModalTitle"
+            )
+            .textContent =
+            "Edit Risk Assessment";
+
+
+        document
+            .getElementById(
+                "riskRoute"
+            )
+            .value =
+            risk.routeId;
+
+
+        document
+            .getElementById(
+                "riskLevel"
+            )
+            .value =
+            risk.level;
+
+
+        document
+            .getElementById(
+                "riskScore"
+            )
+            .value =
+            risk.score;
+
+
+        document
+            .getElementById(
+                "riskType"
+            )
+            .value =
+            risk.type;
+
+
+        document
+            .getElementById(
+                "riskDescription"
+            )
+            .value =
+            risk.description;
+
+
+        document
+            .getElementById(
+                "riskAction"
+            )
+            .value =
+            risk.action;
+
+    } else {
+
+        document
+            .getElementById(
+                "riskModalTitle"
+            )
+            .textContent =
+            "Add Risk Assessment";
+
+
+        document
+            .getElementById(
+                "riskForm"
+            )
+            .reset();
+
+    }
+
+}
+
+
+function closeRiskModal() {
+
+    document
+        .getElementById(
+            "riskModal"
+        )
+        .classList.remove(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "riskForm"
+        )
+        .reset();
+
+
+    editingRiskId =
+        null;
+
+}
+
+
+function populateRiskRoutes() {
+
+    const select =
+        document.getElementById(
+            "riskRoute"
+        );
+
+
+    if (!select) return;
+
+
+    select.innerHTML = `
+
+        <option value="">
+            Select a route
+        </option>
+
+    `;
+
+
+    routes.forEach(
+        route => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                route.id;
+
+
+            option.textContent =
+                `${route.routeCode} — ${route.origin} → ${route.destination}`;
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+
+document
+    .getElementById(
+        "riskForm"
+    )
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            let score =
+                Number(
+                    document
+                        .getElementById(
+                            "riskScore"
+                        )
+                        .value
+                );
+
+
+            if (
+                score < 0
+            ) {
+
+                score = 0;
+
+            }
+
+
+            if (
+                score > 100
+            ) {
+
+                score = 100;
+
+            }
+
+
+            const risk = {
+
+                id:
+                    editingRiskId ||
+                    Date.now(),
+
+                routeId:
+                    document
+                        .getElementById(
+                            "riskRoute"
+                        )
+                        .value,
+
+                level:
+                    document
+                        .getElementById(
+                            "riskLevel"
+                        )
+                        .value,
+
+                score:
+                    score,
+
+                type:
+                    document
+                        .getElementById(
+                            "riskType"
+                        )
+                        .value,
+
+                description:
+                    document
+                        .getElementById(
+                            "riskDescription"
+                        )
+                        .value,
+
+                action:
+                    document
+                        .getElementById(
+                            "riskAction"
+                        )
+                        .value
+
+            };
+
+
+            if (
+                editingRiskId
+            ) {
+
+                const index =
+                    risks.findIndex(
+                        r =>
+                            r.id ===
+                            editingRiskId
+                    );
+
+
+                if (
+                    index !== -1
+                ) {
+
+                    risks[index] =
+                        risk;
+
+                }
+
+            } else {
+
+                risks.push(
+                    risk
+                );
+
+            }
+
+
+            localStorage.setItem(
+                "twinfleetRisks",
+                JSON.stringify(
+                    risks
+                )
+            );
+
+
+            closeRiskModal();
+
+            renderRisks();
+
+            updateRiskStats();
+
+        }
+    );
+
+
+function renderRisks() {
+
+    const list =
+        document.getElementById(
+            "riskList"
+        );
+
+
+    if (!list) return;
+
+
+    const searchElement =
+        document.getElementById(
+            "riskSearch"
+        );
+
+
+    const search =
+        (
+            searchElement
+                ? searchElement.value
+                : ""
+        ).toLowerCase();
+
+
+    const filtered =
+        risks.filter(
+            risk => {
+
+                const route =
+                    routes.find(
+                        r =>
+                            r.id ==
+                            risk.routeId
+                    );
+
+
+                const routeName =
+                    route
+                        ? `${route.routeCode} ${route.origin} ${route.destination}`
+                        : "";
+
+
+                return (
+
+                    routeName
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    String(
+                        risk.type
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                    ||
+
+                    String(
+                        risk.description
+                    )
+                    .toLowerCase()
+                    .includes(search)
+
+                );
+
+            }
+        );
+
+
+    if (
+        filtered.length ===
+        0
+    ) {
+
+        list.innerHTML = `
+
+            <div class="empty">
+
+                ⚠️
+
+                <br><br>
+
+                No risk assessments found.
+
+                <br><br>
+
+                Create an assessment
+                for one of your routes.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.innerHTML =
+        filtered
+            .map(
+                risk => {
+
+                    const route =
+                        routes.find(
+                            r =>
+                                r.id ==
+                                risk.routeId
+                        );
+
+
+                    const routeName =
+                        route
+
+                            ? `${route.routeCode} — ${route.origin} → ${route.destination}`
+
+                            : "Unknown Route";
+
+
+                    let riskClass =
+                        "low-risk";
+
+
+                    let icon =
+                        "🟢";
+
+
+                    if (
+                        risk.level ===
+                        "Medium"
+                    ) {
+
+                        riskClass =
+                            "medium-risk";
+
+                        icon =
+                            "🟡";
+
+                    }
+
+
+                    if (
+                        risk.level ===
+                        "High"
+                    ) {
+
+                        riskClass =
+                            "high-risk";
+
+                        icon =
+                            "🔴";
+
+                    }
+
+
+                    return `
+
+                        <div class="risk-card">
+
+                            <div class="risk-header">
+
+                                <h3>
+
+                                    ${routeName}
+
+                                </h3>
+
+
+                                <span
+                                    class="status ${riskClass}">
+
+                                    ${icon}
+                                    ${risk.level}
+                                    Risk
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="risk-details">
+
+                                <div>
+
+                                    <strong>
+                                        Risk Type
+                                    </strong>
+
+                                    <br>
+
+                                    ${risk.type}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Risk Score
+                                    </strong>
+
+                                    <br>
+
+                                    ${risk.score}/100
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Level
+                                    </strong>
+
+                                    <br>
+
+                                    ${risk.level}
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="risk-score-container">
+
+                                <div
+                                    class="risk-score-bar">
+
+                                    <div
+                                        class="risk-score-fill"
+                                        style="
+                                            width:${risk.score}%;
+                                            background:${getRiskBarColor(risk.level)};
+                                        ">
+
+                                    </div>
+
+                                </div>
+
+
+                                <div
+                                    class="risk-score-label">
+
+                                    Risk Score:
+                                    ${risk.score}/100
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="risk-description">
+
+                                <strong>
+                                    ⚠️ Risk Description
+                                </strong>
+
+                                <br><br>
+
+                                ${risk.description}
+
+                                <br><br>
+
+                                <strong>
+                                    🛡️ Recommended Action
+                                </strong>
+
+                                <br><br>
+
+                                ${risk.action}
+
+                            </div>
+
+
+                            <div class="risk-actions">
+
+                                <button
+                                    class="btn edit-btn"
+                                    onclick="openRiskModal(${risk.id})">
+
+                                    Edit
+
+                                </button>
+
+
+                                <button
+                                    class="btn delete-btn"
+                                    onclick="deleteRisk(${risk.id})">
+
+                                    Delete
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            )
+            .join("");
+
+}
+
+
+function getRiskBarColor(
+    level
+) {
+
+    if (
+        level ===
+        "High"
+    ) {
+
+        return "#dc2626";
+
+    }
+
+
+    if (
+        level ===
+        "Medium"
+    ) {
+
+        return "#f59e0b";
+
+    }
+
+
+    return "#16a34a";
+
+}
+
+
+function deleteRisk(id) {
+
+    if (
+        !confirm(
+            "Delete this risk assessment?"
+        )
+    ) return;
+
+
+    risks =
+        risks.filter(
+            risk =>
+                risk.id !== id
+        );
+
+
+    localStorage.setItem(
+        "twinfleetRisks",
+        JSON.stringify(
+            risks
+        )
+    );
+
+
+    renderRisks();
+
+    updateRiskStats();
+
+}
+
+
+function updateRiskStats() {
+
+    const total =
+        risks.length;
+
+
+    const low =
+        risks.filter(
+            risk =>
+                risk.level ===
+                "Low"
+        ).length;
+
+
+    const medium =
+        risks.filter(
+            risk =>
+                risk.level ===
+                "Medium"
+        ).length;
+
+
+    const high =
+        risks.filter(
+            risk =>
+                risk.level ===
+                "High"
+        ).length;
+
+
+    const totalElement =
+        document.getElementById(
+            "totalRisks"
+        );
+
+
+    const lowElement =
+        document.getElementById(
+            "lowRisks"
+        );
+
+
+    const mediumElement =
+        document.getElementById(
+            "mediumRisks"
+        );
+
+
+    const highElement =
+        document.getElementById(
+            "highRisks"
+        );
+
+
+    if (totalElement) {
+
+        totalElement.textContent =
+            total;
+
+    }
+
+
+    if (lowElement) {
+
+        lowElement.textContent =
+            low;
+
+    }
+
+
+    if (mediumElement) {
+
+        mediumElement.textContent =
+            medium;
+
+    }
+
+
+    if (highElement) {
+
+        highElement.textContent =
+            high;
+
+    }
+
+}
+
+
+/* =====================================================
    DASHBOARD
-========================= */
+===================================================== */
 
 function updateDashboard() {
 
@@ -4082,9 +5892,9 @@ function updateDashboard() {
 }
 
 
-/* =========================
+/* =====================================================
    INITIALISE
-========================= */
+===================================================== */
 
 updateDashboard();
 
@@ -4097,6 +5907,12 @@ renderRoutes();
 updateAssignmentDropdowns();
 
 populateSimulationRoutes();
+
+populateRiskRoutes();
+
+renderRisks();
+
+updateRiskStats();
 
 </script>
 
